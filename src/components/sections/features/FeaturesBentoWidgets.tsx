@@ -103,21 +103,32 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
           </motion.p>
         )}
       </div>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)] lg:auto-rows-[minmax(8.5rem,auto)] lg:grid-cols-2 xl:grid-cols-3">
+      <div
+        className={cn(
+          "mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)]",
+          items.length === 3
+            ? "lg:grid-cols-2"
+            : "lg:auto-rows-[minmax(8.5rem,auto)] lg:grid-cols-2 xl:grid-cols-3",
+        )}
+      >
         {items.map((item, index) => {
           const photo = Boolean(item.imageSrc);
           const rows = (item.rows ?? []).slice(0, 4);
           const pills = (item.tags ?? []).slice(0, 8);
+          const isFeatured = items.length === 3 && index === 0;
           return (
             <BentoArticle
-              key={index}
+              key={`${index}-${item.title}`}
               reduce={reduceMotion}
               variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: (index % 3) * 0.1 } } }}
               className={cn(
-                "relative isolate flex min-h-[22rem] flex-col items-center overflow-hidden rounded-[var(--radius-card)] bg-deep/45 p-[clamp(24px,3vw,36px)] text-center ring-1 ring-inset backdrop-blur-xl lg:min-h-0",
+                "relative isolate flex flex-col items-center overflow-hidden rounded-[var(--radius-card)] bg-deep/45 p-[clamp(24px,3vw,36px)] text-center ring-1 ring-inset backdrop-blur-xl",
                 photo ? "text-white ring-white/10" : "text-deep-foreground ring-deep-foreground/10",
-                lgSpan[index % 4],
-                xlSpan[index % 6],
+                items.length === 3
+                  ? isFeatured
+                    ? "min-h-[24rem] justify-center lg:col-span-2 lg:min-h-[28rem]"
+                    : "min-h-[20rem] lg:min-h-[22rem]"
+                  : cn("min-h-[22rem] lg:min-h-0", lgSpan[index % 4], xlSpan[index % 6]),
               )}
             >
               {item.imageSrc && (
@@ -130,7 +141,13 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                     variants={{ hidden: { scale: 1.18 }, shown: { scale: 1, transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: (index % 3) * 0.1 } } }}
                     className="absolute inset-0 -z-2 size-full object-cover"
                   />
-                  <div aria-hidden="true" className="absolute inset-0 -z-1 bg-linear-to-b from-black/70 via-black/25 to-black/10" />
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-0 -z-1 bg-linear-to-b",
+                      isFeatured ? "from-black/70 via-black/55 to-black/65" : "from-black/70 via-black/25 to-black/10",
+                    )}
+                  />
                 </>
               )}
               {item.tag && (
@@ -143,9 +160,22 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                   {item.tag}
                 </p>
               )}
-              <h3 className="max-w-[16ch] text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] text-balance [overflow-wrap:anywhere]">{item.title}</h3>
+              <h3
+                className={cn(
+                  "leading-[1.3] tracking-[-0.03em] text-balance [overflow-wrap:anywhere]",
+                  isFeatured ? "max-w-[18ch] text-[length:var(--text-h2)]" : "max-w-[16ch] text-[length:var(--text-h3)]",
+                )}
+              >
+                {item.title}
+              </h3>
               {item.description && (
-                <p className={cn("mt-[10px] max-w-[22rem] text-[length:var(--text-body)] leading-[1.5] text-balance", photo ? "text-white/85" : "text-deep-foreground/65")}>
+                <p
+                  className={cn(
+                    "mt-[10px] text-[length:var(--text-body)] leading-[1.5] text-balance",
+                    isFeatured ? "max-w-[34rem] text-[length:var(--text-body-lg)]" : "max-w-[22rem]",
+                    photo ? "text-white/85" : "text-deep-foreground/65",
+                  )}
+                >
                   {item.description}
                 </p>
               )}
