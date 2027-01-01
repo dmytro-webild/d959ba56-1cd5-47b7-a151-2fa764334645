@@ -1,5 +1,5 @@
-import { useId, useState, type ChangeEvent } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { useBookingModal } from "@/components/booking/bookingContext";
@@ -36,13 +36,6 @@ const getTodayIso = () => {
   return `${year}-${month}-${day}`;
 };
 
-const isSunday = (value: string) => {
-  const parts = value.split("-").map(Number);
-  if (parts.length !== 3 || parts.some(Number.isNaN)) return false;
-  const [year, month, day] = parts;
-  return new Date(year, month - 1, day).getDay() === 0;
-};
-
 const spring = { type: "spring" as const, bounce: 0.2, duration: 0.8 };
 
 const fieldClass =
@@ -58,7 +51,6 @@ const BookingForm = () => {
 
   const [businessName, setBusinessName] = useState("");
   const [submittedName, setSubmittedName] = useState("");
-  const [dateError, setDateError] = useState("");
   const todayIso = getTodayIso();
 
   const form = useSiteForm<BookingFields>((fields) => {
@@ -68,18 +60,6 @@ const BookingForm = () => {
   const subject = businessName.trim()
     ? `${activeService.subjectPrefix}: ${businessName.trim()}`
     : activeService.subjectPrefix;
-
-  const handleDateChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const value = event.currentTarget.value;
-    if (value && isSunday(value)) {
-      const message = "Sundays aren't available. Please pick a date Monday through Saturday.";
-      event.currentTarget.setCustomValidity(message);
-      setDateError(message);
-    } else {
-      event.currentTarget.setCustomValidity("");
-      setDateError("");
-    }
-  };
 
   return (
     <form
@@ -94,22 +74,8 @@ const BookingForm = () => {
           Free Call · Any Niche
         </span>
         <p className="text-[length:var(--text-body)] leading-[1.55] text-foreground">
-          This isn&apos;t just for a free website preview—any business in any niche can schedule a free call. At no cost, we&apos;ll show you how we can help bring you more clients and optimize your business, whether that&apos;s a website or anything else.
+          This isn&apos;t just for a free website preview. Any business in any niche can schedule a free call. At no cost, we&apos;ll show you how we can help bring you more clients and optimize your business, whether that&apos;s a website or anything else.
         </p>
-        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
-          <li className="flex items-center gap-1.5">
-            <Check aria-hidden="true" strokeWidth={2} className="size-3.5 shrink-0 text-foreground" />
-            <span>Open to any niche</span>
-          </li>
-          <li className="flex items-center gap-1.5">
-            <Check aria-hidden="true" strokeWidth={2} className="size-3.5 shrink-0 text-foreground" />
-            <span>No-cost walkthrough</span>
-          </li>
-          <li className="flex items-center gap-1.5">
-            <Check aria-hidden="true" strokeWidth={2} className="size-3.5 shrink-0 text-foreground" />
-            <span>Like it? We get started. If not, no pressure.</span>
-          </li>
-        </ul>
       </div>
 
       <div className="flex min-w-0 flex-col gap-1.5 rounded-[var(--radius-image)] bg-muted/70 px-4 py-3.5 ring-1 ring-border">
@@ -302,21 +268,9 @@ const BookingForm = () => {
             type="date"
             required
             min={todayIso}
-            onChange={handleDateChange}
-            aria-invalid={dateError ? true : undefined}
-            aria-describedby={dateError ? `${uid}-date-error` : `${uid}-date-hint`}
             disabled={form.sent}
             className={`${fieldClass} [color-scheme:light]`}
           />
-          {dateError ? (
-            <p id={`${uid}-date-error`} role="alert" className="text-[length:var(--text-small)] leading-[1.4] text-destructive">
-              {dateError}
-            </p>
-          ) : (
-            <p id={`${uid}-date-hint`} className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
-              Monday to Saturday
-            </p>
-          )}
         </div>
 
         <div className="flex min-w-0 flex-col gap-1.5">
