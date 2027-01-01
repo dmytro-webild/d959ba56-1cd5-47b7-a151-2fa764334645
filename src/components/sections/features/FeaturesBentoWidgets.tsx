@@ -108,16 +108,18 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
       <div
         className={cn(
           "mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)]",
-          items.length === 3
-            ? "lg:grid-cols-2"
-            : "lg:auto-rows-[minmax(8.5rem,auto)] lg:grid-cols-2 xl:grid-cols-3",
+          items.length === 1
+            ? undefined
+            : items.length === 3
+              ? "lg:grid-cols-2"
+              : "lg:auto-rows-[minmax(8.5rem,auto)] lg:grid-cols-2 xl:grid-cols-3",
         )}
       >
         {items.map((item, index) => {
           const photo = Boolean(item.imageSrc);
           const rows = (item.rows ?? []).slice(0, 4);
           const pills = (item.tags ?? []).slice(0, 8);
-          const isFeatured = items.length === 3 && index === 0;
+          const isFeatured = (items.length === 1 || items.length === 3) && index === 0;
           return (
             <BentoArticle
               key={`${index}-${item.title}`}
@@ -126,11 +128,13 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
               className={cn(
                 "relative isolate flex flex-col items-center overflow-hidden rounded-[var(--radius-card)] bg-deep/45 p-[clamp(24px,3vw,36px)] text-center ring-1 ring-inset backdrop-blur-xl",
                 photo ? "text-white ring-white/10" : "text-deep-foreground ring-deep-foreground/10",
-                items.length === 3
-                  ? isFeatured
-                    ? "min-h-[24rem] justify-center lg:col-span-2 lg:min-h-[28rem]"
-                    : cn("min-h-[20rem] lg:min-h-[22rem]", !item.value && rows.length === 0 && pills.length === 0 && "justify-center")
-                  : cn("min-h-[22rem] lg:min-h-0", lgSpan[index % 4], xlSpan[index % 6]),
+                items.length === 1
+                  ? "min-h-[24rem] justify-center lg:min-h-[28rem]"
+                  : items.length === 3
+                    ? isFeatured
+                      ? "min-h-[24rem] justify-center lg:col-span-2 lg:min-h-[28rem]"
+                      : cn("min-h-[20rem] lg:min-h-[22rem]", !item.value && rows.length === 0 && pills.length === 0 && "justify-center")
+                    : cn("min-h-[22rem] lg:min-h-0", lgSpan[index % 4], xlSpan[index % 6]),
               )}
             >
               {item.imageSrc && (

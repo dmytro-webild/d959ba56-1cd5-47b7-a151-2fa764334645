@@ -80,30 +80,6 @@ export default function HomePage() {
               },
               imageSrc: "https://img.b2bpic.net/free-photo/modern-data-center-corridor-with-server-racks-bright-lights_84443-87069.jpg",
               imageAlt: "Modern Data Center Corridor with Server Racks and Bright Lights"
-            },
-            {
-              tag: "Mobile Friendly",
-              title: "Easy to Contact",
-              description: "Customers can see your work, read your reviews, and call, text, or message you from any phone."
-            },
-            {
-              tag: "Ongoing Care",
-              title: "We Handle the Rest",
-              description: "Hosting, updates, backups, repairs, and regular changes are covered so you can focus on your work.",
-              rows: [
-                {
-                  label: "Hosting & backups",
-                  value: "Included"
-                },
-                {
-                  label: "Security & updates",
-                  value: "Included"
-                },
-                {
-                  label: "Regular changes",
-                  value: "Included"
-                }
-              ]
             }
           ]}
         />
