@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { MessageSquare, Send, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useBookingModal } from "@/components/booking/bookingContext";
-import { CONTACT_EMAIL, QUICK_QUESTIONS, getInstantReply, type ChatAction } from "@/components/chat/agencyKnowledge";
+import { CONTACT_EMAIL, getInstantReply, type ChatAction } from "@/components/chat/agencyKnowledge";
 
 type Message = {
   id: string;
@@ -12,19 +12,11 @@ type Message = {
   actions?: ChatAction[];
 };
 
-const INITIAL_MESSAGES: Message[] = [
-  {
-    id: "welcome",
-    role: "bot",
-    text: "Hi! I'm the instant assistant for soesbe design. Ask me about custom website pricing, what's included, other services, or booking a free preview.",
-  },
-];
-
 const spring = { type: "spring" as const, bounce: 0.16, duration: 0.45 };
 
 const SupportChatWidget = () => {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -209,21 +201,6 @@ const SupportChatWidget = () => {
                     <span className="size-1.5 animate-pulse rounded-full bg-muted-foreground [animation-delay:120ms]" />
                     <span className="size-1.5 animate-pulse rounded-full bg-muted-foreground [animation-delay:240ms]" />
                   </div>
-                </div>
-              )}
-
-              {messages.length === 1 && !typing && (
-                <div className="mt-1 flex flex-wrap gap-1.5">
-                  {QUICK_QUESTIONS.map((question) => (
-                    <button
-                      key={question}
-                      type="button"
-                      onClick={() => ask(question)}
-                      className="cursor-pointer rounded-full bg-card px-3 py-1.5 text-left text-[length:0.75rem] leading-[1.35] text-foreground ring-1 ring-border transition-colors duration-200 hover:bg-accent hover:text-accent-foreground hover:ring-transparent"
-                    >
-                      {question}
-                    </button>
-                  ))}
                 </div>
               )}
             </div>
