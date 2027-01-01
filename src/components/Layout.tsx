@@ -15,10 +15,6 @@ function LayoutShell() {
           brand="soesbe design"
           navItems={[
             {
-              name: "About",
-              href: "#about"
-            },
-            {
               name: "Services",
               href: "#services"
             },
@@ -46,6 +42,10 @@ function LayoutShell() {
         <FooterTrayWordmark
           brand="soesbe design"
           wordmark="soesbe design."
+          cta={{
+            text: "About Us",
+            href: "/about"
+          }}
           columns={[
             {
               title: "Navigation",
@@ -53,10 +53,6 @@ function LayoutShell() {
                 {
                   text: "Services",
                   href: "#services"
-                },
-                {
-                  text: "About Us",
-                  href: "/about"
                 },
                 {
                   text: "Contact",
