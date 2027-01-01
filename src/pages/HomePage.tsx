@@ -24,9 +24,9 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
           className="bg-transparent"
-          tag="Website Development"
-          title="Architecting Digital Experiences"
-          description="We build premium, performant websites for forward thinking brands."
+          tag="Website Design"
+          title="Custom Websites Built for Your Business"
+          description="Clean, mobile friendly websites designed to show off your work and make it easy for customers to reach you."
           primaryButton={{
             text: "Book a Free Preview",
             href: "#contact-dark-form-card",
@@ -39,22 +39,22 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">
         <AboutStatementIconRow
           className="bg-transparent"
-          title="At soesbe design, we fuse cutting edge technology with high end design aesthetics to create digital solutions that perform at scale."
+          title="At soesbe design, we focus purely on website design, crafting clean, custom sites that show off what you do and make it easy to get in touch."
           items={[
             {
-              icon: "Code2",
-              title: "Flawless Code",
-              description: "Delivering clean engineering and intuitive user interfaces that convert effectively."
+              icon: "Palette",
+              title: "Custom Design",
+              description: "Every site is shaped around your business, your work, and the customers you want to reach."
             },
             {
-              icon: "Layers",
-              title: "High End Design",
-              description: "Fusing sophisticated design aesthetics with scalable architecture tailored to your goals."
+              icon: "Monitor",
+              title: "Built for Every Screen",
+              description: "Clean, responsive layouts that look sharp and work smoothly on phones, tablets, and desktops."
             },
             {
-              icon: "Zap",
-              title: "Perform at Scale",
-              description: "We treat every project as a partnership, ensuring work scales with your business."
+              icon: "Layout",
+              title: "Simple & Ongoing Care",
+              description: "Hosting, backups, security updates, and regular edits handled so your site stays current."
             }
           ]}
         />
@@ -63,71 +63,71 @@ export default function HomePage() {
       <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services" data-tone="deep" data-gallery>
         <FeaturesBentoWidgets
           className="bg-transparent"
-          tag="Capabilities"
-          title="What We Deliver"
-          description="Premium development services designed for high impact brands."
-          backgroundImageSrc="https://img.b2bpic.net/free-photo/corridor-server-room-data-center_181624-61663.jpg"
+          tag="Website Design"
+          title="Everything Your Website Needs"
+          description="One focused service: custom website design and ongoing care, with no extra bloat or complicated add ons."
+          backgroundImageSrc="https://img.b2bpic.net/free-photo/office-desktop-with-laptop-other-elements_23-2148196586.jpg"
           items={[
             {
-              tag: "Architecture",
-              title: "Web Application Architecture",
-              description: "Scalable full stack systems engineered for performance.",
+              tag: "Design",
+              title: "Custom Website Design",
+              description: "Designed from scratch around your business and the work you do.",
               tags: [
-                "Full stack",
-                "Cloud"
+                "Custom layout",
+                "Your brand"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-data-center-corridor-with-server-racks-bright-lights_84443-87069.jpg",
-              imageAlt: "Modern Data Center Corridor with Server Racks and Bright Lights"
+              imageSrc: "https://img.b2bpic.net/free-photo/laptop-device-with-minimalist-monochrome-background_23-2150763335.jpg",
+              imageAlt: "modern clean website design laptop mockup"
             },
             {
-              tag: "Content",
-              title: "Custom CMS Integration",
-              description: "Tailored content management for modern publishing.",
+              tag: "Responsive",
+              title: "Mobile Friendly Layouts",
+              description: "Pages built to look great and work smoothly on phones and desktops.",
               tags: [
-                "Modular",
-                "Editing"
+                "Mobile",
+                "Desktop"
               ]
             },
             {
-              tag: "E Commerce",
-              title: "Headless Commerce",
-              description: "Fast storefronts engineered for global scale.",
+              tag: "Contact",
+              title: "Easy Ways to Reach You",
+              description: "Clear contact forms, booking options, and layouts that guide visitors to get in touch.",
               tags: [
-                "Scalable",
-                "Fast"
+                "Contact forms",
+                "Booking"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-working-her-office_23-2149402409.jpg",
-              imageAlt: "Young woman working in her office"
+              imageSrc: "https://img.b2bpic.net/free-photo/side-view-man-working-desk_23-2149930932.jpg",
+              imageAlt: "designer reviewing clean website layout monitor"
             },
             {
-              title: "Conversion Optimization",
-              description: "Measurable growth achieved across web projects.",
-              value: "200%",
-              valueLabel: "average conversion lift"
+              title: "Typical Starting Cost",
+              description: "Exact pricing is always given in writing before you decide.",
+              value: "$100",
+              valueLabel: "to get most websites started"
             },
             {
-              title: "Performance Standards",
-              description: "Key operational benchmarks across every build.",
+              title: "Included Monthly Care",
+              description: "Handled for you once your website goes live.",
               rows: [
                 {
-                  label: "Average page speed",
-                  value: "1.2s"
+                  label: "Hosting & backups",
+                  value: "Included"
                 },
                 {
-                  label: "Uptime reliability",
-                  value: "99.9%"
+                  label: "Security updates",
+                  value: "Included"
                 },
                 {
-                  label: "Conversion lift",
-                  value: "200%"
+                  label: "Regular changes",
+                  value: "Included"
                 }
               ]
             },
             {
-              title: "Enterprise Reliability",
-              description: "Continuous automated testing and guaranteed uptime.",
-              value: "99.9%",
-              valueLabel: "uptime reliability"
+              title: "Locked In Monthly Plan",
+              description: "Simple ongoing pricing once we agree on your site.",
+              value: "$200",
+              valueLabel: "typical monthly cost once live"
             }
           ]}
         />
@@ -135,56 +135,32 @@ export default function HomePage() {
 
       <div id="gallery-tilt-cards" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="gallery-tilt-cards">
         <GalleryTiltCards
-          linkLabel="Inquire about service"
-          title="Comprehensive Solutions"
+          linkLabel="Book a free preview"
+          title="How It Works"
           items={[
             {
-              title: "Frontend Engineering",
-              tag: "Engineering",
-              description: "High performance React and Next.js interfaces built for speed and responsiveness.",
+              title: "Free Google Meet Preview",
+              tag: "Step 1",
+              description: "Pick a time that works for you. We'll hop on a quick Google Meet and show you what your website could look like.",
               href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/solar-panels-male-worker-analyzing-performance-data-laptop-optimizing-efficiency_482257-135442.jpg",
-              imageAlt: "Solar panels male worker analyzing performance data on laptop and optimizing efficiency"
+              imageSrc: "https://img.b2bpic.net/free-photo/adult-engaging-virtual-workshop-course-via-online-teleconference_482257-118899.jpg",
+              imageAlt: "laptop video call bright workspace desk"
             },
             {
-              title: "API Strategy",
-              tag: "Architecture",
-              description: "Robust backend infrastructure design and scalable third party integrations.",
+              title: "Custom Build & Revisions",
+              tag: "Step 2",
+              description: "We build your website around your business and make changes together before launch. Nothing goes live until you approve it.",
               href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-server-facility-operating-advanced-ai-tasks-3d-rendering_482257-124597.jpg",
-              imageAlt: "Modern server facility operating advanced AI tasks 3D rendering"
+              imageSrc: "https://img.b2bpic.net/free-photo/laptop-with-ecological-landing-page-coffee-table_23-2151903287.jpg",
+              imageAlt: "minimalist website design layout laptop screen"
             },
             {
-              title: "UI/UX Fidelity",
-              tag: "Design",
-              description: "Pixel perfect implementation of complex digital product design systems.",
+              title: "Launch & Ongoing Support",
+              tag: "Step 3",
+              description: "Your site goes live with hosting, security updates, backups, repairs, and regular changes to keep everything current.",
               href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-switching-bulbs-using-voice-command-tablet_482257-8730.jpg",
-              imageAlt: "Man switching on bulbs using voice command on tablet"
-            },
-            {
-              title: "SEO Architecture",
-              tag: "Optimization",
-              description: "Building clean technical site structures for search engine visibility and dominance.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
-              imageAlt: "Financial application UI on PC screen showing company revenue"
-            },
-            {
-              title: "Performance Audit",
-              tag: "Speed",
-              description: "Optimizing loading times, lighthouse scores, and vital website metrics.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/flat-lay-business-chart-wood-background_1150-6648.jpg",
-              imageAlt: "Flat lay business chart on wood background"
-            },
-            {
-              title: "Cloud Strategy",
-              tag: "Infrastructure",
-              description: "Reliable automated deployment pipelines and secure hosting architecture.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/data-center-with-server-racks-corridor-room-3d-render-digital-data-cloud-technology_482257-27722.jpg",
-              imageAlt: "Data center with server racks in a corridor room. 3D render of digital data and cloud technology"
+              imageSrc: "https://img.b2bpic.net/free-photo/office-desk-with-computer-screen-desk-chair_23-2148821883.jpg",
+              imageAlt: "clean modern desk desktop monitor website"
             }
           ]}
         />
@@ -219,8 +195,8 @@ export default function HomePage() {
           ]}
           help={{
             label: "Direct Support",
-            title: "Have a custom project in mind?",
-            description: "Reach out to our team for tailored web solutions.",
+            title: "Ready to see your free preview?",
+            description: "Pick a time for a quick Google Meet and see what your new website could look like.",
             cta: {
               text: "Book a Free Preview",
               href: "#contact-dark-form-card",
