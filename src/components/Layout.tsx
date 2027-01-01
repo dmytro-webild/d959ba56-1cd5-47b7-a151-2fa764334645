@@ -91,7 +91,7 @@ function LayoutShell() {
                 },
                 {
                   text: "Privacy Policy",
-                  href: "#"
+                  href: "/privacy-policy"
                 },
                 {
                   text: "Terms of Service",

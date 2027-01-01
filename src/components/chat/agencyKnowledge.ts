@@ -68,11 +68,42 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     actions: [{ type: "book", label: "See a Free Preview", service: "website-preview" }],
   },
   {
+    id: "timeline",
+    keywords: ["long", "time", "turnaround", "days", "week", "weeks", "fast", "soon", "when", "launch", "ready", "finish", "delivered", "delivery"],
+    phrases: ["how long", "how long does it take", "turnaround time", "when will it be ready"],
+    reply:
+      "Usually about 7 days once we have your setup fee, photos and business details. Waiting on materials, feedback or approval adds time.",
+    actions: [{ type: "book", label: "Book a Free Preview", service: "website-preview" }],
+  },
+  {
+    id: "contract",
+    keywords: ["contract", "locked", "cancel", "cancellation", "leave", "stop", "quit", "end", "agreement", "month-to-month", "commitment"],
+    phrases: ["locked into", "long contract", "cancel anytime", "end of the month"],
+    reply:
+      "No long contract. We sign a simple agreement, and you can cancel anytime by email or text. Your service runs until the end of the month you've paid for.",
+    actions: [{ type: "book", label: "Book a Free Preview", service: "website-preview" }],
+  },
+  {
+    id: "ownership",
+    keywords: ["own", "owns", "ownership", "mine", "keep", "24", "months", "domain", "logo", "photos", "yours", "buyout"],
+    phrases: ["who owns", "do i own", "own the website", "after 24"],
+    reply:
+      "Your name, logo, photos and domain are always yours. The website becomes yours after 24 monthly payments. If you cancel before then, it comes down when your paid month ends, or you can keep it by paying the remaining months.",
+    actions: [{ type: "book", label: "Book a Free Preview", service: "website-preview" }],
+  },
+  {
+    id: "privacy",
+    keywords: ["privacy", "policy", "data", "collect", "sell", "delete", "deleted", "information", "personal"],
+    phrases: ["privacy policy", "my data", "sell my info", "delete my data"],
+    reply: `We collect what you enter in our form: your name, business, contact details and project info. We use it only to contact you about your preview and your website. We don't sell it. To have it deleted, email ${CONTACT_EMAIL}.`,
+    actions: [{ type: "navigate", label: "Read Privacy Policy", to: "/privacy-policy" }],
+  },
+  {
     id: "services",
-    keywords: ["service", "services", "solution", "solutions", "specialize", "cms", "ecommerce", "store", "shop", "headless"],
+    keywords: ["service", "services", "solution", "solutions", "cms", "ecommerce", "store", "shop", "headless"],
     phrases: ["what do you offer", "what services", "what can you build", "other services"],
     reply:
-      "Our main offer is custom website builds. We also offer Custom CMS Integration, Online Stores & E-Commerce, plus specialized services like Frontend Engineering, API Strategy, UI/UX Fidelity, SEO Architecture, Paid Ads, Performance Audits, and Cloud Strategy.",
+      "We build custom websites—designed, launched, and taken care of for you. We also offer other services including Custom CMS Integration, Online Stores & E-Commerce, Frontend Engineering, API Strategy, UI/UX Fidelity, SEO Architecture, Paid Ads, Performance Audits, and Cloud Strategy.",
     actions: [
       { type: "navigate", label: "View All Services", to: "/#services" },
       { type: "book", label: "Inquire About a Service", service: "other" },
@@ -94,7 +125,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["react", "nextjs", "next", "typescript", "frontend", "backend", "api", "integration", "integrations", "figma", "cloud", "hosting", "audit", "lighthouse", "performance", "speed", "engineering", "ui", "ux", "app", "apps"],
     phrases: ["frontend engineering", "api strategy", "ui/ux", "performance audit", "cloud strategy"],
     reply:
-      "We handle specialized technical projects including Frontend Engineering (React & Next.js), API Strategy & Integrations, UI/UX Fidelity, Performance Audits, and Cloud Strategy. Use the booking form to pick the exact service you need.",
+      "We also offer other technical services including Frontend Engineering (React & Next.js), API Strategy & Integrations, UI/UX Fidelity, Performance Audits, and Cloud Strategy. Use the booking form to pick the exact service you need.",
     actions: [
       { type: "book", label: "Frontend Inquiry", service: "frontend-engineering" },
       { type: "book", label: "API Inquiry", service: "api-strategy" },
@@ -123,7 +154,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["hi", "hello", "hey", "sup", "yo", "greetings", "morning", "afternoon", "evening"],
     phrases: ["how are you", "good morning", "good afternoon"],
     reply:
-      "Hey! I'm the instant assistant for soesbe design. Ask me about website pricing, what's included, specialized services, or booking a free preview—and I can point you straight to Colin anytime.",
+      "Hey! I'm the instant assistant for soesbe design. Ask me about website pricing, timeline, ownership, what's included, other services, or booking a free preview—and I can point you straight to Colin anytime.",
     actions: [
       { type: "book", label: "Book a Free Preview", service: "website-preview" },
       { type: "navigate", label: "Contact Page", to: "/contact" },

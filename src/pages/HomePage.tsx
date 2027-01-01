@@ -39,22 +39,22 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">
         <AboutStatementIconRow
           className="bg-transparent"
-          title="At soesbe design, we fuse cutting edge technology with high end design aesthetics to create digital solutions that perform at scale."
+          title="You're good at what you do. Your website should show it."
           items={[
             {
               icon: "Code2",
-              title: "Flawless Code",
-              description: "Delivering clean engineering and intuitive user interfaces that convert effectively."
+              title: "Built for You",
+              description: "A custom website made around your business, not a generic template."
             },
             {
-              icon: "Layers",
-              title: "High End Design",
-              description: "Fusing sophisticated design aesthetics with scalable architecture tailored to your goals."
+              icon: "Smartphone",
+              title: "Easy to Use",
+              description: "Customers can see your work, read your reviews and contact you from any phone."
             },
             {
-              icon: "Zap",
-              title: "Perform at Scale",
-              description: "We treat every project as a partnership, ensuring work scales with your business."
+              icon: "ShieldCheck",
+              title: "Taken Care Of",
+              description: "We handle hosting, updates and changes so you can focus on your work."
             }
           ]}
         />
@@ -63,71 +63,50 @@ export default function HomePage() {
       <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services" data-tone="deep" data-gallery>
         <FeaturesBentoWidgets
           className="bg-transparent"
-          tag="Capabilities"
-          title="What We Deliver"
-          description="Custom website builds at the core, backed by scalable solutions for growing brands."
+          tag="Included"
+          title="What You Get"
+          description="We build it, launch it and take care of it."
           backgroundImageSrc="https://img.b2bpic.net/free-photo/corridor-server-room-data-center_181624-61663.jpg"
           items={[
             {
-              tag: "Main Offer",
-              title: "Custom Website Builds",
-              description: "Fully custom, mobile-friendly websites built to look sharp, load fast, and make it easy for customers to reach you.",
+              tag: "Web Design",
+              title: "Custom Website",
+              description: "A custom, mobile-friendly website built around your business—not a generic template—designed to look sharp, load fast, and show off your work.",
               tags: [
                 "Custom Design",
-                "Mobile Ready"
+                "Mobile Ready",
+                "Built Around You"
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/modern-data-center-corridor-with-server-racks-bright-lights_84443-87069.jpg",
               imageAlt: "Modern Data Center Corridor with Server Racks and Bright Lights"
             },
             {
-              tag: "Content",
-              title: "Custom CMS Integration",
-              description: "Tailored content management for modern publishing.",
+              tag: "Mobile Friendly",
+              title: "Easy to Contact",
+              description: "Customers can see your work, read your reviews, and call, text, or message you from any phone.",
               tags: [
-                "Modular",
-                "Editing"
+                "Works on Any Phone",
+                "Quick Inquiries"
               ]
             },
             {
-              tag: "E Commerce",
-              title: "Online Stores & E-Commerce",
-              description: "Fast online storefronts engineered for global scale.",
-              tags: [
-                "Scalable",
-                "Fast"
-              ],
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-working-her-office_23-2149402409.jpg",
-              imageAlt: "Young woman working in her office"
-            },
-            {
-              title: "Conversion Optimization",
-              description: "Measurable growth achieved across web projects.",
-              value: "200%",
-              valueLabel: "average conversion lift"
-            },
-            {
-              title: "Performance Standards",
-              description: "Key operational benchmarks across every build.",
+              tag: "Ongoing Care",
+              title: "We Handle the Rest",
+              description: "Hosting, updates, backups, repairs, and regular changes are covered so you can focus on your work.",
               rows: [
                 {
-                  label: "Average page speed",
-                  value: "1.2s"
+                  label: "Hosting & backups",
+                  value: "Included"
                 },
                 {
-                  label: "Uptime reliability",
-                  value: "99.9%"
+                  label: "Security & updates",
+                  value: "Included"
                 },
                 {
-                  label: "Conversion lift",
-                  value: "200%"
+                  label: "Regular changes",
+                  value: "Included"
                 }
               ]
-            },
-            {
-              title: "Enterprise Reliability",
-              description: "Continuous automated testing and guaranteed uptime.",
-              value: "99.9%",
-              valueLabel: "uptime reliability"
             }
           ]}
         />
@@ -135,11 +114,29 @@ export default function HomePage() {
 
       <div id="gallery-tilt-cards" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="gallery-tilt-cards">
         <GalleryTiltCards
-          tag="Specialized Offers"
-          title="Advanced Services"
-          description="Need more than a custom website? Explore our technical and growth-focused services below."
+          tag="More Options"
+          title="Other Services"
+          description="Need more than a custom website? Explore our other services below."
           linkLabel="Inquire about service"
           items={[
+            {
+              title: "Custom CMS Integration",
+              tag: "Content",
+              description: "Tailored content management for teams that need to publish and edit pages easily.",
+              href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("cms-integration"),
+              imageSrc: "https://img.b2bpic.net/free-photo/still-life-graphic-design-office_23-2151345396.jpg",
+              imageAlt: "clean website dashboard on laptop"
+            },
+            {
+              title: "Online Stores & E-Commerce",
+              tag: "E-Commerce",
+              description: "Fast online storefronts built to sell products, subscriptions, or local pickup.",
+              href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("ecommerce"),
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-working-her-office_23-2149402409.jpg",
+              imageAlt: "Young woman working in her office"
+            },
             {
               title: "Frontend Engineering",
               tag: "Engineering",
@@ -219,6 +216,18 @@ export default function HomePage() {
             {
               title: "Can I ask for changes before it goes live?",
               description: "Yes. We'll go over it with you and make changes before launch. Nothing goes live until you approve it. Bigger extras are priced in writing first."
+            },
+            {
+              title: "How long does it take?",
+              description: "Usually about 7 days once we have your setup fee, photos and business details. Waiting on materials, feedback or approval adds time."
+            },
+            {
+              title: "Am I locked into a long contract?",
+              description: "No. We sign a simple agreement, and you can cancel anytime by email or text. Your service runs until the end of the month you've paid for."
+            },
+            {
+              title: "Who owns the website?",
+              description: "Your name, logo, photos and domain are always yours. The website becomes yours after 24 monthly payments. If you cancel before then, it comes down when your paid month ends, or you can keep it by paying the remaining months."
             },
             {
               title: "Will a website get me more customers?",
