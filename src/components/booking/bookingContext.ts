@@ -1,7 +1,10 @@
 import { createContext, useContext } from "react";
+import { DEFAULT_SERVICE_ID, getServiceConfig, type ServiceId } from "@/components/booking/services";
 
 export type BookingModalContextValue = {
-  openBooking: () => void;
+  selectedService: ServiceId;
+  setSelectedService: (service: ServiceId) => void;
+  openBooking: (service?: ServiceId) => void;
   closeBooking: () => void;
 };
 
@@ -15,6 +18,6 @@ export const useBookingModal = () => {
   return ctx;
 };
 
-export const BOOKING_TITLE = "See what your website could look like";
-export const BOOKING_DESCRIPTION =
-  "Pick a time that works for you. We'll hop on a 10 to 15 minute Google Meet and I'll show you a free preview.";
+const defaultService = getServiceConfig(DEFAULT_SERVICE_ID);
+export const BOOKING_TITLE = defaultService.heading;
+export const BOOKING_DESCRIPTION = defaultService.description;

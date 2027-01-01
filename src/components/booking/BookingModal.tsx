@@ -3,23 +3,33 @@ import { X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import BookingForm from "@/components/booking/BookingForm";
-import { BOOKING_DESCRIPTION, BOOKING_TITLE, BookingModalContext } from "@/components/booking/bookingContext";
+import { BookingModalContext } from "@/components/booking/bookingContext";
+import { DEFAULT_SERVICE_ID, getServiceConfig, type ServiceId } from "@/components/booking/services";
 
 const panelTransition = { type: "spring" as const, bounce: 0.16, duration: 0.55 };
 
 export const BookingModalProvider = ({ children }: { children: ReactNode }) => {
   const [open, setOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<ServiceId>(DEFAULT_SERVICE_ID);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const descId = useId();
   const reduce = useReducedMotion();
 
-  const openBooking = useCallback(() => setOpen(true), []);
+  const openBooking = useCallback((service?: ServiceId) => {
+    if (service) setSelectedService(service);
+    setOpen(true);
+  }, []);
   const closeBooking = useCallback(() => setOpen(false), []);
 
   useMenuDialog(open, panelRef, closeBooking, true);
 
-  const value = useMemo(() => ({ openBooking, closeBooking }), [openBooking, closeBooking]);
+  const value = useMemo(
+    () => ({ selectedService, setSelectedService, openBooking, closeBooking }),
+    [selectedService, openBooking, closeBooking],
+  );
+
+  const activeConfig = getServiceConfig(selectedService);
 
   return (
     <BookingModalContext.Provider value={value}>
@@ -57,10 +67,10 @@ export const BookingModalProvider = ({ children }: { children: ReactNode }) => {
                     id={titleId}
                     className="text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] font-[var(--heading-weight)] leading-[1.15] tracking-[var(--heading-tracking)] text-deep-foreground"
                   >
-                    {BOOKING_TITLE}
+                    {activeConfig.heading}
                   </h2>
                   <p id={descId} className="mt-2 max-w-[34rem] text-[length:var(--text-body)] leading-[1.5] text-deep-foreground/75">
-                    {BOOKING_DESCRIPTION}
+                    {activeConfig.description}
                   </p>
                 </div>
                 <button

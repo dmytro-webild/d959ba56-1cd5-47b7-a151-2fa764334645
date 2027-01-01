@@ -3,6 +3,8 @@ import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
 import { BookingModalProvider } from "@/components/booking/BookingModal";
 import { useBookingModal } from "@/components/booking/bookingContext";
+import SupportChatWidget from "@/components/chat/SupportChatWidget";
+import { CONTACT_EMAIL } from "@/components/chat/agencyKnowledge";
 
 function LayoutShell() {
   const { openBooking } = useBookingModal();
@@ -22,18 +24,18 @@ function LayoutShell() {
               href: "#services"
             },
             {
-              name: "Solutions",
-              href: "#gallery-tilt-cards"
-            },
-            {
               name: "FAQ",
               href: "#faq-tray-accordion-1"
             }
           ]}
+          secondaryCta={{
+            text: "Contact",
+            href: "/contact"
+          }}
           cta={{
             text: "Book a Call",
             href: "#contact-dark-form-card",
-            onClick: openBooking
+            onClick: () => openBooking("website-preview")
           }}
           introDelay={1.2}
         />
@@ -54,12 +56,12 @@ function LayoutShell() {
                   href: "#services"
                 },
                 {
-                  text: "Solutions",
-                  href: "#gallery-tilt-cards"
-                },
-                {
                   text: "About Us",
                   href: "#about"
+                },
+                {
+                  text: "Contact",
+                  href: "/contact"
                 }
               ]
             },
@@ -85,7 +87,7 @@ function LayoutShell() {
               links: [
                 {
                   text: "Email us",
-                  href: "#contact-dark-form-card"
+                  href: `mailto:${CONTACT_EMAIL}`
                 },
                 {
                   text: "Privacy Policy",
@@ -102,6 +104,7 @@ function LayoutShell() {
           topText="Back to top"
         />
       </footer>
+      <SupportChatWidget />
     </div>
   );
 }
