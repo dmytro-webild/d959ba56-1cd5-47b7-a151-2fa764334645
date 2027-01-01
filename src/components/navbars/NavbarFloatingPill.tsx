@@ -110,13 +110,20 @@ const NavbarFloatingPill = ({
             href="#"
             aria-label={brand}
             onClick={(event) => handleLinkClick(event, "#")}
-            className="flex min-h-[44px] min-w-0 items-center"
+            className="flex min-h-[44px] min-w-0 items-center gap-[0.625rem] lg:gap-[0.75rem]"
           >
-            {logoSrc ? (
-              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2rem] w-auto max-w-[40vw] object-contain" />
-            ) : (
-              <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-none tracking-[var(--heading-tracking)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
+            {logoSrc && (
+              <span className="flex size-[2rem] shrink-0 items-center justify-center rounded-[0.625rem] bg-primary p-[0.25rem] lg:size-[2.25rem] lg:rounded-[0.75rem]">
+                <img
+                  src={logoSrc}
+                  alt={`${brand} logo`}
+                  loading="eager"
+                  decoding="async"
+                  className="size-full object-contain"
+                />
+              </span>
             )}
+            <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-none tracking-[var(--heading-tracking)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
           </a>
 
           <div className="flex shrink-0 items-center gap-[0.5rem]">

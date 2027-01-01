@@ -13,6 +13,7 @@ function LayoutShell() {
       <header data-webild-section="Header">
         <NavbarFloatingPill
           brand="soesbe design"
+          logoSrc="/favicon.svg"
           navItems={[
             {
               name: "About",
