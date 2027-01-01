@@ -66,7 +66,7 @@ export default function HomePage() {
           tag="Website Design"
           title="Everything Your Website Needs"
           description="One focused service: custom website design and ongoing care, with no extra bloat or complicated add ons."
-          backgroundImageSrc="photo://minimalist neutral workspace laptop soft natural light"
+          backgroundImageSrc="https://img.b2bpic.net/free-photo/office-desktop-with-laptop-other-elements_23-2148196586.jpg"
           items={[
             {
               tag: "Design",
@@ -76,8 +76,8 @@ export default function HomePage() {
                 "Custom layout",
                 "Your brand"
               ],
-              imageSrc: "photo://modern clean website design mockup on laptop desk",
-              imageAlt: "Modern clean website design mockup on a laptop desk"
+              imageSrc: "https://img.b2bpic.net/free-photo/laptop-device-with-minimalist-monochrome-background_23-2150763335.jpg",
+              imageAlt: "modern clean website design laptop mockup"
             },
             {
               tag: "Responsive",
@@ -96,8 +96,8 @@ export default function HomePage() {
                 "Contact forms",
                 "Booking"
               ],
-              imageSrc: "photo://designer reviewing clean website layout on computer monitor",
-              imageAlt: "Designer reviewing a clean website layout on a computer monitor"
+              imageSrc: "https://img.b2bpic.net/free-photo/side-view-man-working-desk_23-2149930932.jpg",
+              imageAlt: "designer reviewing clean website layout monitor"
             },
             {
               title: "Typical Starting Cost",
@@ -143,24 +143,24 @@ export default function HomePage() {
               tag: "Step 1",
               description: "Pick a time that works for you. We'll hop on a quick Google Meet and show you what your website could look like.",
               href: "#contact-dark-form-card",
-              imageSrc: "photo://laptop video call clean bright workspace desk",
-              imageAlt: "Laptop on a bright workspace desk ready for a video preview call"
+              imageSrc: "https://img.b2bpic.net/free-photo/adult-engaging-virtual-workshop-course-via-online-teleconference_482257-118899.jpg",
+              imageAlt: "laptop video call bright workspace desk"
             },
             {
               title: "Custom Build & Revisions",
               tag: "Step 2",
               description: "We build your website around your business and make changes together before launch. Nothing goes live until you approve it.",
               href: "#contact-dark-form-card",
-              imageSrc: "photo://minimalist website design layout on laptop screen",
-              imageAlt: "Minimalist website design layout open on a laptop screen"
+              imageSrc: "https://img.b2bpic.net/free-photo/laptop-with-ecological-landing-page-coffee-table_23-2151903287.jpg",
+              imageAlt: "minimalist website design layout laptop screen"
             },
             {
               title: "Launch & Ongoing Support",
               tag: "Step 3",
               description: "Your site goes live with hosting, security updates, backups, repairs, and regular changes to keep everything current.",
               href: "#contact-dark-form-card",
-              imageSrc: "photo://clean modern desk setup with desktop monitor showing website",
-              imageAlt: "Clean modern desk setup with a monitor displaying a website"
+              imageSrc: "https://img.b2bpic.net/free-photo/office-desk-with-computer-screen-desk-chair_23-2148821883.jpg",
+              imageAlt: "clean modern desk desktop monitor website"
             }
           ]}
         />
