@@ -10,7 +10,7 @@ interface NavbarFloatingPillProps {
   brand: string;
   logoSrc?: string;
   navItems: NavItem[];
-  cta?: { text: string; href: string };
+  cta?: { text: string; href: string; onClick?: () => void };
   menuText?: string;
   closeText?: string;
   introDelay?: number;
@@ -80,9 +80,15 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
 
           <div className="flex shrink-0 items-center gap-[0.5rem]">
             {cta && (
-              <a href={cta.href} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
-                {cta.text}
-              </a>
+              cta.onClick ? (
+                <button type="button" onClick={cta.onClick} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
+                  {cta.text}
+                </button>
+              ) : (
+                <a href={cta.href} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
+                  {cta.text}
+                </a>
+              )
             )}
             <button
               type="button"
@@ -141,9 +147,23 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
                   ))}
                 </div>
                 {cta && (
-                  <a href={cta.href} onClick={() => setOpen(false)} className="btn-primary self-start lg:hidden">
-                    {cta.text}
-                  </a>
+                  cta.onClick ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const action = cta.onClick;
+                        setOpen(false);
+                        requestAnimationFrame(() => action?.());
+                      }}
+                      className="btn-primary self-start lg:hidden"
+                    >
+                      {cta.text}
+                    </button>
+                  ) : (
+                    <a href={cta.href} onClick={() => setOpen(false)} className="btn-primary self-start lg:hidden">
+                      {cta.text}
+                    </a>
+                  )
                 )}
               </div>
             </motion.div>

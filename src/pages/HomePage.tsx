@@ -3,11 +3,14 @@ import AboutStatementIconRow from "@/components/sections/about/AboutStatementIco
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
 import GalleryTiltCards from "@/components/sections/gallery/GalleryTiltCards";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
-import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
+import ContactBookingSection from "@/components/booking/ContactBookingSection";
+import { useBookingModal } from "@/components/booking/bookingContext";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderChipFill from "@/components/loaders/LoaderChipFill";
 
 export default function HomePage() {
+  const { openBooking } = useBookingModal();
+
   return (
     <>
       <ScrollToneBackdrop
@@ -15,18 +18,19 @@ export default function HomePage() {
       />
 
       <LoaderChipFill
-        label="soes"
+        label="soesbe design"
       />
 
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
           className="bg-transparent"
-          tag="Development Agency"
+          tag="Website Development"
           title="Architecting Digital Experiences"
           description="We build premium, performant websites for forward thinking brands."
           primaryButton={{
-            text: "Start a project",
-            href: "#contact-dark-form-card"
+            text: "Book a Free Preview",
+            href: "#contact-dark-form-card",
+            onClick: openBooking
           }}
           introDelay={1.2}
         />
@@ -35,7 +39,7 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">
         <AboutStatementIconRow
           className="bg-transparent"
-          title="At soes, we fuse cutting edge technology with high end design aesthetics to create digital solutions that perform at scale."
+          title="At soesbe design, we fuse cutting edge technology with high end design aesthetics to create digital solutions that perform at scale."
           items={[
             {
               icon: "Code2",
@@ -209,7 +213,7 @@ export default function HomePage() {
               description: "We engineer lean codebases and server side rendering, optimizing asset delivery, caching, and hosting architecture for fast, reliable performance."
             },
             {
-              title: "How do we start a project with soes?",
+              title: "How do we start a project with soesbe design?",
               description: "Submit an inquiry through our contact form. Our team will schedule a strategy call to define scope, goals, and technical requirements."
             }
           ]}
@@ -218,8 +222,9 @@ export default function HomePage() {
             title: "Have a custom project in mind?",
             description: "Reach out to our team for tailored web solutions.",
             cta: {
-              text: "Send inquiry",
-              href: "#contact-dark-form-card"
+              text: "Book a Free Preview",
+              href: "#contact-dark-form-card",
+              onClick: openBooking
             },
             imageSrc: "https://img.b2bpic.net/free-photo/portrait-confident-businesswoman-office_23-2148452664.jpg",
             imageAlt: "Portrait of confident businesswoman at the office"
@@ -228,25 +233,7 @@ export default function HomePage() {
       </div>
 
       <div id="contact-dark-form-card" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
-        <ContactDarkFormCard
-          submitText="Send Inquiry"
-          successText="Thank you. We will review your inquiry shortly."
-          sendingText="Sending inquiry..."
-          errorText="Not sent. Please try again."
-          fields={{
-            name: "Name",
-            email: "Email",
-            company: "Company",
-            message: "Project Scope"
-          }}
-          placeholders={{
-            name: "Your name",
-            email: "hello@example.com",
-            company: "Your company",
-            message: "Tell us about your project vision and goals."
-          }}
-          title="Start Your Project Inquiry"
-        />
+        <ContactBookingSection />
       </div>
     </>
   );
