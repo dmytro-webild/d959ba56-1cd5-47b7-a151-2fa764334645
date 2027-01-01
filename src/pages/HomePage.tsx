@@ -29,41 +29,7 @@ export default function HomePage() {
             text: "Start a project",
             href: "#contact-dark-form-card"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-smiley-woman_23-2149022644.jpg"
-          imageAlt="laptop screen with search bar"
           introDelay={1.2}
-          kpis={[
-            {
-              label: "Conversion lift",
-              value: "+200%",
-              delta: "+45%",
-              trend: [
-                10,
-                14,
-                18,
-                22,
-                28,
-                34,
-                40
-              ]
-            },
-            {
-              label: "Avg page speed",
-              value: "1.2s",
-              delta: "-0.8s"
-            },
-            {
-              label: "Uptime rate",
-              value: "99.9%",
-              trend: [
-                99,
-                99,
-                99,
-                99,
-                99
-              ]
-            }
-          ]}
         />
       </div>
 
