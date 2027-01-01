@@ -71,7 +71,7 @@ export default function HomePage() {
             {
               tag: "Web Design",
               title: "Custom Website",
-              description: "A custom, mobile-friendly website built around your business—not a generic template—designed to look sharp, load fast, and show off your work.",
+              description: "A custom, mobile-friendly website built around your business, not a generic template, designed to look sharp, load fast, and show off your work.",
               tags: [
                 "Custom Design",
                 "Mobile Ready",

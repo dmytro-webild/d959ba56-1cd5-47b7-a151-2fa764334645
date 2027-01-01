@@ -29,7 +29,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["cost", "price", "pricing", "much", "expensive", "rate", "fee", "dollar", "money", "budget", "pay", "plan", "quote", "monthly", "charge"],
     phrases: ["how much", "what does it cost", "how much is a website", "starting price", "monthly price"],
     reply:
-      "Most custom websites are $100 to get started and $200 a month once the site is live. Every project is different, so the price can vary depending on what you need—you'll always get your exact price in writing before deciding, and once agreed, your monthly rate is locked in.",
+      "Most custom websites are $100 to get started and $200 a month once the site is live. Every project is different, so the price can vary depending on what you need. You'll always get your exact price in writing before deciding, and once agreed, your monthly rate is locked in.",
     actions: [
       { type: "book", label: "Book a Free Preview", service: "website-preview" },
       { type: "navigate", label: "Ask on Contact Page", to: "/contact" },
@@ -103,7 +103,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["service", "services", "solution", "solutions", "cms", "ecommerce", "store", "shop", "headless"],
     phrases: ["what do you offer", "what services", "what can you build", "other services"],
     reply:
-      "We build custom websites—designed, launched, and taken care of for you. We also offer other services including Custom CMS Integration, Online Stores & E-Commerce, Frontend Engineering, API Strategy, UI/UX Fidelity, SEO Architecture, Paid Ads, Performance Audits, and Cloud Strategy.",
+      "We build custom websites, designed, launched, and taken care of for you. We also offer other services including Custom CMS Integration, Online Stores & E-Commerce, Frontend Engineering, API Strategy, UI/UX Fidelity, SEO Architecture, Paid Ads, Performance Audits, and Cloud Strategy.",
     actions: [
       { type: "navigate", label: "View All Services", to: "/#services" },
       { type: "book", label: "Inquire About a Service", service: "other" },
@@ -136,14 +136,14 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["book", "booking", "call", "meet", "google", "schedule", "time", "date", "preview", "demo", "slot", "available", "hours", "open", "sunday", "saturday", "monday", "eastern"],
     phrases: ["book a call", "free preview", "google meet", "when are you available", "pick a time"],
     reply:
-      "You can request a 10 to 15 minute Google Meet preview Monday through Saturday, 9:00 AM to 7:00 PM Eastern Time. After you submit your preferred time, Colin will confirm and follow up with the Google Meet link.",
+      "You can request a 10 to 15 minute Google Meet preview using the booking form. After you submit your preferred time, we will confirm and follow up with the Google Meet link.",
     actions: [{ type: "book", label: "Book a Free Preview", service: "website-preview" }],
   },
   {
     id: "contact",
     keywords: ["contact", "email", "mail", "reach", "talk", "human", "person", "colin", "owner", "message", "reply", "fast", "quick", "phone", "call", "number", "text"],
     phrases: ["talk to a human", "contact you", "email address", "phone number", "how to reach"],
-    reply: `You can reach Colin directly anytime by email at ${CONTACT_EMAIL} or through the quick message form on the Contact page. He responds quickly to every message.`,
+    reply: `You can reach us anytime by email at ${CONTACT_EMAIL} or through the quick message form on the Contact page. We respond quickly to every message.`,
     actions: [
       { type: "email", label: `Email ${CONTACT_EMAIL}` },
       { type: "navigate", label: "Open Contact Page", to: "/contact" },
@@ -154,7 +154,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["hi", "hello", "hey", "sup", "yo", "greetings", "morning", "afternoon", "evening"],
     phrases: ["how are you", "good morning", "good afternoon"],
     reply:
-      "Hey! I'm the instant assistant for soesbe design. Ask me about website pricing, timeline, ownership, what's included, other services, or booking a free preview—and I can point you straight to Colin anytime.",
+      "Hey! I'm the instant assistant for soesbe design. Ask me about website pricing, timeline, ownership, what's included, other services, or booking a free preview, and I can point you straight to our team anytime.",
     actions: [
       { type: "book", label: "Book a Free Preview", service: "website-preview" },
       { type: "navigate", label: "Contact Page", to: "/contact" },
@@ -165,7 +165,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["thanks", "thank", "awesome", "great", "perfect", "cool", "appreciate", "bye"],
     phrases: ["thank you", "sounds good", "got it"],
     reply:
-      "Glad to help! Whenever you're ready, you can grab a time for a free preview or send Colin a quick note on the Contact page.",
+      "Glad to help! Whenever you're ready, you can grab a time for a free preview or send us a quick note on the Contact page.",
     actions: [
       { type: "book", label: "Book a Free Preview", service: "website-preview" },
       { type: "navigate", label: "Contact Page", to: "/contact" },
@@ -174,7 +174,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
 ];
 
 const FALLBACK_RESPONSE: { reply: string; actions: ChatAction[] } = {
-  reply: `Good question—I can answer quick questions about soesbe design's pricing, monthly plans, services, and booking, but for specifics like that, it's best to message Colin directly at ${CONTACT_EMAIL} or use the Contact page. He replies quickly.`,
+  reply: `Good question. I can answer quick questions about soesbe design's pricing, monthly plans, services, and booking, but for specifics like that, it's best to message us directly at ${CONTACT_EMAIL} or use the Contact page. We reply quickly.`,
   actions: [
     { type: "navigate", label: "Go to Contact Page", to: "/contact" },
     { type: "email", label: `Email ${CONTACT_EMAIL}` },

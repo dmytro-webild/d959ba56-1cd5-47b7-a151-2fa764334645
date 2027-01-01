@@ -146,7 +146,7 @@ const SupportChatWidget = () => {
                   </h2>
                 </div>
                 <p className="mt-0.5 text-[length:var(--text-small)] leading-tight text-deep-foreground/70">
-                  Instant answers · Direct to Colin
+                  Instant answers · Direct to our team
                 </p>
               </div>
               <button

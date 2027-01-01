@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ArrowUpRight, Check, Clock, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import MakroTitle from "@/components/kit/MakroTitle";
 import { useSiteForm } from "@/components/kit/submitForm";
@@ -46,7 +46,7 @@ export default function ContactPage() {
           <MakroTitle
             tag="h1"
             immediate
-            text="Reach me directly"
+            text="Reach us directly"
             className="mt-5 max-w-[14ch] text-[length:var(--text-display)] leading-[1.1] tracking-[var(--heading-tracking)]"
           />
           <motion.p
@@ -55,7 +55,7 @@ export default function ContactPage() {
             transition={spring(0.12)}
             className="mt-5 max-w-[34rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground"
           >
-            Have a quick question about a website or another service? Send an email or drop a quick note below—I respond quickly.
+            Have a quick question about a website or another service? Send an email or drop a quick note below. We respond quickly.
           </motion.p>
         </div>
 
@@ -80,7 +80,7 @@ export default function ContactPage() {
                   <ArrowUpRight aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.5} />
                 </a>
                 <p className="mt-2 text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">
-                  Best way to reach me directly for fast answers or project details.
+                  Best way to reach us directly for fast answers or project details.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -99,10 +99,6 @@ export default function ContactPage() {
             </div>
 
             <div className="flex flex-col gap-4 rounded-[var(--radius-card)] bg-deep p-[clamp(1.5rem,3vw,2.25rem)] text-deep-foreground">
-              <div className="flex items-center gap-2.5 text-deep-foreground/80">
-                <Clock aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
-                <p className="text-[length:var(--text-label)]">Monday to Saturday · 9 AM – 7 PM ET</p>
-              </div>
               <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.2] tracking-[var(--heading-tracking)] text-deep-foreground">
                 Prefer to jump on a quick call?
               </h2>
@@ -139,7 +135,7 @@ export default function ContactPage() {
                   Send a quick message
                 </h2>
                 <p className="mt-1.5 text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">
-                  Goes straight to my inbox. No long form required.
+                  Goes straight to our inbox. No long form required.
                 </p>
               </div>
 
@@ -194,14 +190,14 @@ export default function ContactPage() {
 
               <div className="flex min-w-0 flex-col gap-1.5">
                 <label htmlFor={`${uid}-message`} className={labelClass}>
-                  How can I help?
+                  How can we help?
                 </label>
                 <textarea
                   id={`${uid}-message`}
                   name="message"
                   rows={5}
                   required
-                  placeholder="Tell me what you're looking for and I'll get right back to you."
+                  placeholder="Tell us what you're looking for and we'll get right back to you."
                   disabled={form.sent}
                   className={`${fieldClass} resize-none leading-[1.5]`}
                 />
@@ -226,7 +222,7 @@ export default function ContactPage() {
                       transition={spring()}
                       className="rounded-[var(--radius-image)] bg-muted px-4 py-3 text-center text-[length:var(--text-body)] leading-[1.5] text-foreground [overflow-wrap:anywhere]"
                     >
-                      Got it! I&apos;ll get back to you quickly. Need anything urgent? Email{" "}
+                      Got it! We&apos;ll get back to you quickly. Need anything urgent? Email{" "}
                       <a href={`mailto:${CONTACT_EMAIL}`} className="underline decoration-foreground/30 underline-offset-4">
                         {CONTACT_EMAIL}
                       </a>
@@ -241,7 +237,7 @@ export default function ContactPage() {
                       transition={spring()}
                       className="rounded-[var(--radius-image)] bg-muted px-4 py-3 text-center text-[length:var(--text-small)] leading-[1.5] text-destructive [overflow-wrap:anywhere]"
                     >
-                      {form.error || "Your message could not be sent. Please try again."} You can email me directly at{" "}
+                      {form.error || "Your message could not be sent. Please try again."} You can email us directly at{" "}
                       <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2">
                         {CONTACT_EMAIL}
                       </a>
