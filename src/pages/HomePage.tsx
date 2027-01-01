@@ -72,8 +72,41 @@ export default function HomePage() {
               tag: "Web Design",
               title: "Custom Website",
               description: "A custom, mobile-friendly website built around your business, not a generic template, designed to look sharp, load fast, and show off your work.",
+              tags: [
+                "Custom Design",
+                "Mobile Ready",
+                "Built Around You"
+              ],
               imageSrc: "https://img.b2bpic.net/free-photo/modern-data-center-corridor-with-server-racks-bright-lights_84443-87069.jpg",
               imageAlt: "Modern Data Center Corridor with Server Racks and Bright Lights"
+            },
+            {
+              tag: "Mobile Friendly",
+              title: "Easy to Contact",
+              description: "Customers can see your work, read your reviews, and call, text, or message you from any phone.",
+              tags: [
+                "Works on Any Phone",
+                "Quick Inquiries"
+              ]
+            },
+            {
+              tag: "Ongoing Care",
+              title: "We Handle the Rest",
+              description: "Hosting, updates, backups, repairs, and regular changes are covered so you can focus on your work.",
+              rows: [
+                {
+                  label: "Hosting & backups",
+                  value: "Included"
+                },
+                {
+                  label: "Security & updates",
+                  value: "Included"
+                },
+                {
+                  label: "Regular changes",
+                  value: "Included"
+                }
+              ]
             }
           ]}
         />
@@ -81,19 +114,11 @@ export default function HomePage() {
 
       <div id="gallery-tilt-cards" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="gallery-tilt-cards">
         <GalleryTiltCards
+          tag="More Options"
           title="Other Services"
           description="Need more than a custom website? Explore our other services below."
           linkLabel="Inquire about service"
           items={[
-            {
-              title: "SEO Architecture",
-              tag: "Optimization",
-              description: "Building clean technical site structures for search engine visibility and dominance.",
-              href: "#contact-dark-form-card",
-              onClick: () => setSelectedService("seo"),
-              imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
-              imageAlt: "Financial application UI on PC screen showing company revenue"
-            },
             {
               title: "Custom CMS Integration",
               tag: "Content",
@@ -102,6 +127,15 @@ export default function HomePage() {
               onClick: () => setSelectedService("cms-integration"),
               imageSrc: "https://img.b2bpic.net/free-photo/still-life-graphic-design-office_23-2151345396.jpg",
               imageAlt: "clean website dashboard on laptop"
+            },
+            {
+              title: "Online Stores & E-Commerce",
+              tag: "E-Commerce",
+              description: "Fast online storefronts built to sell products, subscriptions, or local pickup.",
+              href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("ecommerce"),
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-working-her-office_23-2149402409.jpg",
+              imageAlt: "Young woman working in her office"
             },
             {
               title: "Frontend Engineering",
@@ -129,6 +163,15 @@ export default function HomePage() {
               onClick: () => setSelectedService("ui-ux-fidelity"),
               imageSrc: "https://img.b2bpic.net/free-photo/man-switching-bulbs-using-voice-command-tablet_482257-8730.jpg",
               imageAlt: "Man switching on bulbs using voice command on tablet"
+            },
+            {
+              title: "SEO Architecture",
+              tag: "Optimization",
+              description: "Building clean technical site structures for search engine visibility and dominance.",
+              href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("seo"),
+              imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
+              imageAlt: "Financial application UI on PC screen showing company revenue"
             },
             {
               title: "Performance Audit",

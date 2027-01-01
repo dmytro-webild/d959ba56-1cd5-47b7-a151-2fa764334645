@@ -1,8 +1,9 @@
 export type ServiceId =
   | "website-preview"
   | "custom-website"
-  | "seo"
   | "cms-integration"
+  | "ecommerce"
+  | "seo"
   | "paid-ads"
   | "frontend-engineering"
   | "api-strategy"
@@ -70,7 +71,7 @@ export const SERVICES: ServiceConfig[] = [
     urlField: {
       name: "currentSite",
       label: "Current website or Facebook page",
-      placeholder: "",
+      placeholder: "https://...",
       optional: true,
     },
     notesLabel: "Anything you'd like to cover?",
@@ -121,46 +122,6 @@ export const SERVICES: ServiceConfig[] = [
     successNote: "We'll review your website details and confirm your time shortly.",
   },
   {
-    id: "seo",
-    label: "SEO & Search Visibility",
-    shortLabel: "SEO Architecture",
-    heading: "Improve your search visibility",
-    description:
-      "Tell us what you want to rank for and pick a time to go over technical SEO and growth opportunities.",
-    subjectPrefix: "SEO inquiry",
-    businessLabel: "Business name",
-    businessRequired: true,
-    primaryField: {
-      name: "workType",
-      label: "What locations or keywords matter most?",
-      placeholder: "",
-      required: true,
-    },
-    urlField: {
-      name: "currentSite",
-      label: "Website URL to review",
-      placeholder: "https://...",
-      optional: false,
-    },
-    extraField: {
-      name: "seoGoal",
-      label: "Primary SEO goal",
-      placeholder: "Select a goal",
-      options: [
-        "More local leads & calls",
-        "Rank higher on Google",
-        "Technical SEO & site structure fixes",
-        "Content & full SEO strategy",
-      ],
-    },
-    notesLabel: "Any current challenges or competitors to keep in mind?",
-    notesPlaceholder: "",
-    emailHint: "We'll email or text you to confirm your time and follow up on your SEO inquiry.",
-    consentText: "By sending this, you agree we can call, text or email you about your SEO inquiry.",
-    submitLabel: "Send SEO Inquiry",
-    successNote: "We'll check out your site and confirm your call time soon.",
-  },
-  {
     id: "cms-integration",
     label: "Custom CMS Integration",
     shortLabel: "Custom CMS Integration",
@@ -200,6 +161,81 @@ export const SERVICES: ServiceConfig[] = [
     consentText: "By sending this, you agree we can call, text or email you about your CMS inquiry.",
     submitLabel: "Send Inquiry & Request Time",
     successNote: "We'll look over your CMS needs and confirm your time soon.",
+  },
+  {
+    id: "ecommerce",
+    label: "Online Stores & E-Commerce",
+    shortLabel: "E-Commerce",
+    heading: "Plan your online storefront",
+    description:
+      "Share a bit about what you sell and pick a time to walk through the right storefront build.",
+    subjectPrefix: "E-Commerce inquiry",
+    businessLabel: "Brand or store name",
+    businessRequired: true,
+    primaryField: {
+      name: "workType",
+      label: "What products or services are you selling?",
+      placeholder: "",
+      required: true,
+    },
+    urlField: {
+      name: "currentSite",
+      label: "Current store URL",
+      placeholder: "https://...",
+      optional: true,
+    },
+    extraField: {
+      name: "catalogSize",
+      label: "Approximate product count",
+      placeholder: "Select catalog size",
+      options: ["1 to 25 products", "25 to 150 products", "150+ products", "Not sure yet"],
+    },
+    notesLabel: "Any checkout, shipping, or platform requirements?",
+    notesPlaceholder: "",
+    emailHint: "We'll email or text you to confirm your time and follow up on your online store inquiry.",
+    consentText: "By sending this, you agree we can call, text or email you about your e-commerce inquiry.",
+    submitLabel: "Send Inquiry & Request Time",
+    successNote: "We'll review your store details and confirm your time soon.",
+  },
+  {
+    id: "seo",
+    label: "SEO & Search Visibility",
+    shortLabel: "SEO Architecture",
+    heading: "Improve your search visibility",
+    description:
+      "Tell us what you want to rank for and pick a time to go over technical SEO and growth opportunities.",
+    subjectPrefix: "SEO inquiry",
+    businessLabel: "Business name",
+    businessRequired: true,
+    primaryField: {
+      name: "workType",
+      label: "What locations or keywords matter most?",
+      placeholder: "",
+      required: true,
+    },
+    urlField: {
+      name: "currentSite",
+      label: "Website URL to review",
+      placeholder: "https://...",
+      optional: false,
+    },
+    extraField: {
+      name: "seoGoal",
+      label: "Primary SEO goal",
+      placeholder: "Select a goal",
+      options: [
+        "More local leads & calls",
+        "Rank higher on Google",
+        "Technical SEO & site structure fixes",
+        "Content & full SEO strategy",
+      ],
+    },
+    notesLabel: "Any current challenges or competitors to keep in mind?",
+    notesPlaceholder: "",
+    emailHint: "We'll email or text you to confirm your time and follow up on your SEO inquiry.",
+    consentText: "By sending this, you agree we can call, text or email you about your SEO inquiry.",
+    submitLabel: "Send SEO Inquiry",
+    successNote: "We'll check out your site and confirm your call time soon.",
   },
   {
     id: "paid-ads",
