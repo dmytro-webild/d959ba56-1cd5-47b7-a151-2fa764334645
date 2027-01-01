@@ -57,7 +57,7 @@ function LayoutShell() {
                 },
                 {
                   text: "About Us",
-                  href: "#about"
+                  href: "/about"
                 },
                 {
                   text: "Contact",
@@ -75,10 +75,6 @@ function LayoutShell() {
                 {
                   text: "Book a Free Preview",
                   href: "#contact-dark-form-card"
-                },
-                {
-                  text: "Overview",
-                  href: "#home"
                 }
               ]
             },

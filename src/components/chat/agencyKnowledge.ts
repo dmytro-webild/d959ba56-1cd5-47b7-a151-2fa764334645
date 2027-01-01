@@ -100,10 +100,10 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: "services",
-    keywords: ["service", "services", "solution", "solutions", "cms", "ecommerce", "store", "shop", "headless"],
+    keywords: ["service", "services", "solution", "solutions", "cms", "headless"],
     phrases: ["what do you offer", "what services", "what can you build", "other services"],
     reply:
-      "We build custom websites, designed, launched, and taken care of for you. We also offer other services including Custom CMS Integration, Online Stores & E-Commerce, Frontend Engineering, API Strategy, UI/UX Fidelity, SEO Architecture, Paid Ads, Performance Audits, and Cloud Strategy.",
+      "We build custom websites, designed, launched, and taken care of for you. We also offer other services including SEO Architecture, Performance Audits, Cloud Strategy, Custom CMS Integration, UI/UX Fidelity, Frontend Engineering, API Strategy, and Paid Ads.",
     actions: [
       { type: "navigate", label: "View All Services", to: "/#services" },
       { type: "book", label: "Inquire About a Service", service: "other" },
