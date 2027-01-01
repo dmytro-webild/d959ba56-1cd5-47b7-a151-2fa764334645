@@ -92,20 +92,6 @@ const LoaderChipFill = ({ label = "Loading", onComplete, target = "[data-hero-bo
           <div
             className={`absolute bottom-[0.25rem] left-[0.25rem] top-[0.25rem] -z-1 rounded-[1rem] bg-accent transition-[width] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] ${filled ? "w-[calc(100%-0.5rem)]" : "w-[3.5rem]"}`}
           />
-          <motion.svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={{ x: -10, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ ...spring, delay: 0.15 }}
-            className="absolute left-[1.25rem] top-1/2 size-[1.5rem] -translate-y-1/2 text-accent-foreground"
-          >
-            <path d="M4 12h16M13 5l7 7-7 7" />
-          </motion.svg>
           <div className="overflow-hidden">
             <motion.p
               initial={{ y: "110%" }}
