@@ -15,6 +15,7 @@ type Work = {
   date?: string;
   description?: string;
   href?: string;
+  onClick?: () => void;
   imageSrc: string;
   imageAlt?: string;
 };
@@ -127,7 +128,11 @@ const GalleryTiltCards = ({ tag, title, description, items, linkLabel = "Read ca
                 <WorkLi key={`${index}-${work.title}`} index={index} reduce={!!reduce}>
                   {(go) =>
                     work.href ? (
-                      <a href={work.href} className="group relative flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground">
+                      <a
+                        href={work.href}
+                        onClick={work.onClick}
+                        className="group relative flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground"
+                      >
                         {body(go)}
                       </a>
                     ) : (

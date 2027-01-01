@@ -9,7 +9,7 @@ import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderChipFill from "@/components/loaders/LoaderChipFill";
 
 export default function HomePage() {
-  const { openBooking } = useBookingModal();
+  const { openBooking, setSelectedService } = useBookingModal();
 
   return (
     <>
@@ -30,7 +30,7 @@ export default function HomePage() {
           primaryButton={{
             text: "Book a Free Preview",
             href: "#contact-dark-form-card",
-            onClick: openBooking
+            onClick: () => openBooking("website-preview")
           }}
           introDelay={1.2}
         />
@@ -65,16 +65,16 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Capabilities"
           title="What We Deliver"
-          description="Premium development services designed for high impact brands."
+          description="Custom website builds at the core, backed by scalable solutions for growing brands."
           backgroundImageSrc="https://img.b2bpic.net/free-photo/corridor-server-room-data-center_181624-61663.jpg"
           items={[
             {
-              tag: "Architecture",
-              title: "Web Application Architecture",
-              description: "Scalable full stack systems engineered for performance.",
+              tag: "Main Offer",
+              title: "Custom Website Builds",
+              description: "Fully custom, mobile-friendly websites built to look sharp, load fast, and make it easy for customers to reach you.",
               tags: [
-                "Full stack",
-                "Cloud"
+                "Custom Design",
+                "Mobile Ready"
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/modern-data-center-corridor-with-server-racks-bright-lights_84443-87069.jpg",
               imageAlt: "Modern Data Center Corridor with Server Racks and Bright Lights"
@@ -90,8 +90,8 @@ export default function HomePage() {
             },
             {
               tag: "E Commerce",
-              title: "Headless Commerce",
-              description: "Fast storefronts engineered for global scale.",
+              title: "Online Stores & E-Commerce",
+              description: "Fast online storefronts engineered for global scale.",
               tags: [
                 "Scalable",
                 "Fast"
@@ -135,14 +135,17 @@ export default function HomePage() {
 
       <div id="gallery-tilt-cards" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="gallery-tilt-cards">
         <GalleryTiltCards
+          tag="Specialized Offers"
+          title="Advanced Services"
+          description="Need more than a custom website? Explore our technical and growth-focused services below."
           linkLabel="Inquire about service"
-          title="Comprehensive Solutions"
           items={[
             {
               title: "Frontend Engineering",
               tag: "Engineering",
               description: "High performance React and Next.js interfaces built for speed and responsiveness.",
               href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("frontend-engineering"),
               imageSrc: "https://img.b2bpic.net/free-photo/solar-panels-male-worker-analyzing-performance-data-laptop-optimizing-efficiency_482257-135442.jpg",
               imageAlt: "Solar panels male worker analyzing performance data on laptop and optimizing efficiency"
             },
@@ -151,6 +154,7 @@ export default function HomePage() {
               tag: "Architecture",
               description: "Robust backend infrastructure design and scalable third party integrations.",
               href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("api-strategy"),
               imageSrc: "https://img.b2bpic.net/free-photo/modern-server-facility-operating-advanced-ai-tasks-3d-rendering_482257-124597.jpg",
               imageAlt: "Modern server facility operating advanced AI tasks 3D rendering"
             },
@@ -159,6 +163,7 @@ export default function HomePage() {
               tag: "Design",
               description: "Pixel perfect implementation of complex digital product design systems.",
               href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("ui-ux-fidelity"),
               imageSrc: "https://img.b2bpic.net/free-photo/man-switching-bulbs-using-voice-command-tablet_482257-8730.jpg",
               imageAlt: "Man switching on bulbs using voice command on tablet"
             },
@@ -167,6 +172,7 @@ export default function HomePage() {
               tag: "Optimization",
               description: "Building clean technical site structures for search engine visibility and dominance.",
               href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("seo"),
               imageSrc: "https://img.b2bpic.net/free-photo/financial-application-ui-pc-screen-showing-company-revenue_482257-119232.jpg",
               imageAlt: "Financial application UI on PC screen showing company revenue"
             },
@@ -175,6 +181,7 @@ export default function HomePage() {
               tag: "Speed",
               description: "Optimizing loading times, lighthouse scores, and vital website metrics.",
               href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("performance-audit"),
               imageSrc: "https://img.b2bpic.net/free-photo/flat-lay-business-chart-wood-background_1150-6648.jpg",
               imageAlt: "Flat lay business chart on wood background"
             },
@@ -183,6 +190,7 @@ export default function HomePage() {
               tag: "Infrastructure",
               description: "Reliable automated deployment pipelines and secure hosting architecture.",
               href: "#contact-dark-form-card",
+              onClick: () => setSelectedService("cloud-strategy"),
               imageSrc: "https://img.b2bpic.net/free-photo/data-center-with-server-racks-corridor-room-3d-render-digital-data-cloud-technology_482257-27722.jpg",
               imageAlt: "Data center with server racks in a corridor room. 3D render of digital data and cloud technology"
             }
@@ -224,7 +232,7 @@ export default function HomePage() {
             cta: {
               text: "Book a Free Preview",
               href: "#contact-dark-form-card",
-              onClick: openBooking
+              onClick: () => openBooking("website-preview")
             }
           }}
         />

@@ -2,8 +2,12 @@ import { useId, useState, type ChangeEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { useBookingModal } from "@/components/booking/bookingContext";
+import { SERVICES, getServiceConfig, type ServiceId } from "@/components/booking/services";
+import { CONTACT_EMAIL } from "@/components/chat/agencyKnowledge";
 
 type BookingFields = {
+  service?: string;
   name?: string;
   businessName?: string;
   phone?: string;
@@ -49,6 +53,9 @@ const labelClass = "text-[length:var(--text-body)] leading-[1.5] text-card-foreg
 const BookingForm = () => {
   const uid = useId();
   const reduce = useReducedMotion();
+  const { selectedService, setSelectedService } = useBookingModal();
+  const activeService = getServiceConfig(selectedService);
+
   const [businessName, setBusinessName] = useState("");
   const [submittedName, setSubmittedName] = useState("");
   const [dateError, setDateError] = useState("");
@@ -58,7 +65,9 @@ const BookingForm = () => {
     setSubmittedName((fields.name ?? "").trim() || "there");
   });
 
-  const subject = businessName.trim() ? `New preview request: ${businessName.trim()}` : "New preview request";
+  const subject = businessName.trim()
+    ? `${activeService.subjectPrefix}: ${businessName.trim()}`
+    : activeService.subjectPrefix;
 
   const handleDateChange = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.currentTarget.value;
@@ -80,6 +89,33 @@ const BookingForm = () => {
       {form.honeypot}
       <input type="hidden" name="_subject" value={subject} />
 
+      <div className="flex min-w-0 flex-col gap-1.5 rounded-[var(--radius-image)] bg-muted/70 px-4 py-3.5 ring-1 ring-border">
+        <label htmlFor={`${uid}-service`} className="text-[length:var(--text-small)] font-medium leading-[1.4] text-muted-foreground">
+          What service are you looking for?
+        </label>
+        <div className="relative">
+          <select
+            id={`${uid}-service`}
+            name="service"
+            value={selectedService}
+            onChange={(event) => setSelectedService(event.currentTarget.value as ServiceId)}
+            disabled={form.sent}
+            className="w-full cursor-pointer appearance-none bg-transparent pr-8 text-[length:var(--text-body-lg)] font-medium text-foreground outline-none disabled:opacity-60"
+          >
+            {SERVICES.map((service) => (
+              <option key={service.id} value={service.id} className="bg-card text-foreground">
+                {service.label}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="pointer-events-none absolute right-0 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.2vw,1.75rem)] sm:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-1.5">
           <label htmlFor={`${uid}-name`} className={labelClass}>
@@ -97,14 +133,19 @@ const BookingForm = () => {
         </div>
 
         <div className="flex min-w-0 flex-col gap-1.5">
-          <label htmlFor={`${uid}-business`} className={labelClass}>
-            Business name
-          </label>
+          <div className="flex items-baseline justify-between gap-2">
+            <label htmlFor={`${uid}-business`} className={labelClass}>
+              {activeService.businessLabel}
+            </label>
+            {!activeService.businessRequired && (
+              <span className="shrink-0 text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">Optional</span>
+            )}
+          </div>
           <input
             id={`${uid}-business`}
             name="businessName"
             type="text"
-            required
+            required={activeService.businessRequired}
             autoComplete="organization"
             value={businessName}
             onChange={(event) => setBusinessName(event.currentTarget.value)}
@@ -145,40 +186,87 @@ const BookingForm = () => {
             className={fieldClass}
           />
           <p id={`${uid}-email-hint`} className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
-            I&apos;ll email or text you the Google Meet link after you send your info.
+            {activeService.emailHint}
           </p>
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <label htmlFor={`${uid}-work`} className={labelClass}>
-          What kind of work do you do?
-        </label>
-        <input
-          id={`${uid}-work`}
-          name="workType"
-          type="text"
-          required
-          disabled={form.sent}
-          className={fieldClass}
-        />
-      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={activeService.id}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col gap-[clamp(1.25rem,2.2vw,1.75rem)]"
+        >
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <label htmlFor={`${uid}-work`} className={labelClass}>
+              {activeService.primaryField.label}
+            </label>
+            <input
+              id={`${uid}-work`}
+              name={activeService.primaryField.name}
+              type="text"
+              required={activeService.primaryField.required}
+              placeholder={activeService.primaryField.placeholder}
+              disabled={form.sent}
+              className={fieldClass}
+            />
+          </div>
 
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <div className="flex items-baseline justify-between gap-2">
-          <label htmlFor={`${uid}-site`} className={labelClass}>
-            Current website or Facebook page
-          </label>
-          <span className="shrink-0 text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">Optional</span>
-        </div>
-        <input
-          id={`${uid}-site`}
-          name="currentSite"
-          type="text"
-          disabled={form.sent}
-          className={fieldClass}
-        />
-      </div>
+          <div className={`grid grid-cols-1 gap-[clamp(1.25rem,2.2vw,1.75rem)] ${activeService.extraField ? "sm:grid-cols-2" : ""}`}>
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor={`${uid}-site`} className={labelClass}>
+                  {activeService.urlField.label}
+                </label>
+                {activeService.urlField.optional && (
+                  <span className="shrink-0 text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">Optional</span>
+                )}
+              </div>
+              <input
+                id={`${uid}-site`}
+                name={activeService.urlField.name}
+                type="text"
+                required={!activeService.urlField.optional}
+                placeholder={activeService.urlField.placeholder}
+                disabled={form.sent}
+                className={fieldClass}
+              />
+            </div>
+
+            {activeService.extraField && (
+              <div className="flex min-w-0 flex-col gap-1.5">
+                <label htmlFor={`${uid}-extra`} className={labelClass}>
+                  {activeService.extraField.label}
+                </label>
+                <div className="relative">
+                  <select
+                    id={`${uid}-extra`}
+                    name={activeService.extraField.name}
+                    defaultValue=""
+                    disabled={form.sent}
+                    className={`${fieldClass} cursor-pointer appearance-none pr-8`}
+                  >
+                    <option value="">{activeService.extraField.placeholder}</option>
+                    {activeService.extraField.options.map((option) => (
+                      <option key={option} value={option} className="bg-card text-foreground">
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                    className="pointer-events-none absolute right-0 top-1/2 size-4 -translate-y-[65%] text-muted-foreground"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </AnimatePresence>
 
       <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.2vw,1.75rem)] sm:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-1.5">
@@ -245,7 +333,7 @@ const BookingForm = () => {
       <div className="flex min-w-0 flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-2">
           <label htmlFor={`${uid}-notes`} className={labelClass}>
-            Anything you&apos;d like to see?
+            {activeService.notesLabel}
           </label>
           <span className="shrink-0 text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">Optional</span>
         </div>
@@ -253,6 +341,7 @@ const BookingForm = () => {
           id={`${uid}-notes`}
           name="notes"
           rows={3}
+          placeholder={activeService.notesPlaceholder}
           disabled={form.sent}
           className={`${fieldClass} resize-none leading-[1.5]`}
         />
@@ -260,7 +349,7 @@ const BookingForm = () => {
 
       <div className="mt-auto flex flex-col gap-3 pt-1">
         <p className="text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">
-          By sending this, you agree I can call, text or email you about your preview.
+          {activeService.consentText}
         </p>
 
         <button
@@ -269,7 +358,7 @@ const BookingForm = () => {
           aria-live="polite"
           className="btn-primary w-full disabled:cursor-default disabled:opacity-60"
         >
-          {form.sending ? "Sending request..." : "Request My Time"}
+          {form.sending ? "Sending request..." : activeService.submitLabel}
         </button>
 
         <AnimatePresence>
@@ -281,12 +370,12 @@ const BookingForm = () => {
               transition={spring}
               className="rounded-[var(--radius-image)] bg-muted px-4 py-3 text-center text-[length:var(--text-body)] leading-[1.5] text-foreground [overflow-wrap:anywhere]"
             >
-              Got it, {submittedName}. I&apos;ll confirm your time and send the Google Meet link soon. Questions? Email{" "}
+              Got it, {submittedName}. {activeService.successNote} Questions? Email{" "}
               <a
-                href="mailto:colinsoesbe@gmail.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="underline decoration-foreground/30 underline-offset-4 transition-colors duration-300 hover:text-muted-foreground hover:decoration-current"
               >
-                colinsoesbe@gmail.com
+                {CONTACT_EMAIL}
               </a>
               .
             </motion.p>
@@ -300,8 +389,8 @@ const BookingForm = () => {
               className="rounded-[var(--radius-image)] bg-muted px-4 py-3 text-center text-[length:var(--text-small)] leading-[1.5] text-destructive [overflow-wrap:anywhere]"
             >
               {form.error || "Your request could not be sent. Please try again."} You can also email{" "}
-              <a href="mailto:colinsoesbe@gmail.com" className="underline underline-offset-2">
-                colinsoesbe@gmail.com
+              <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2">
+                {CONTACT_EMAIL}
               </a>
               .
             </motion.p>
