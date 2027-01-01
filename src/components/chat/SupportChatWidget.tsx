@@ -16,7 +16,13 @@ const spring = { type: "spring" as const, bounce: 0.16, duration: 0.45 };
 
 const SupportChatWidget = () => {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: "welcome",
+      role: "bot",
+      text: "Hey! I'm the AI assistant for Soesbe Design. Ask me anything!",
+    },
+  ]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
@@ -215,7 +221,6 @@ const SupportChatWidget = () => {
                 type="text"
                 value={input}
                 onChange={(event) => setInput(event.currentTarget.value)}
-                placeholder="Ask about pricing, services..."
                 className="min-w-0 flex-1 rounded-full bg-background px-4 py-2 text-[length:var(--text-small)] text-foreground outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-ring"
               />
               <button

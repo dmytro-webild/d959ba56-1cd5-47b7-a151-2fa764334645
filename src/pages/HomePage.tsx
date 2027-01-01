@@ -26,7 +26,7 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Website Development"
           title="Architecting Digital Experiences"
-          description="We build premium, performant websites for forward thinking brands."
+          description="We build premium, performant websites for businesses of every size"
           primaryButton={{
             text: "Book a Free Preview",
             href: "#contact-dark-form-card",
