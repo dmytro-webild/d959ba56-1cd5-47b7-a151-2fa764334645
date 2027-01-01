@@ -18,6 +18,8 @@ type BentoItem = {
   tag?: string;
   title: string;
   description?: string;
+  details?: string;
+  cta?: { text: string; href: string; onClick?: () => void };
   imageSrc?: string;
   imageAlt?: string;
   value?: string;
@@ -178,6 +180,33 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                 >
                   {item.description}
                 </p>
+              )}
+              {item.details && (
+                <p
+                  className={cn(
+                    "mt-[12px] text-[length:var(--text-body)] leading-[1.6] text-balance",
+                    isFeatured ? "max-w-[36rem]" : "max-w-[22rem]",
+                    photo ? "text-white/75" : "text-deep-foreground/60",
+                  )}
+                >
+                  {item.details}
+                </p>
+              )}
+              {item.cta && (
+                <motion.div
+                  variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: 0.2 } } }}
+                  className="mt-[24px] flex justify-center"
+                >
+                  {item.cta.onClick ? (
+                    <button type="button" onClick={item.cta.onClick} className="btn-primary">
+                      {item.cta.text}
+                    </button>
+                  ) : (
+                    <a href={item.cta.href} className="btn-primary">
+                      {item.cta.text}
+                    </a>
+                  )}
+                </motion.div>
               )}
               {item.value ? (
                 <motion.div

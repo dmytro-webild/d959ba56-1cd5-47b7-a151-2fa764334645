@@ -71,7 +71,13 @@ export default function HomePage() {
             {
               tag: "Web Design",
               title: "Custom Website",
-              description: "A custom, mobile-friendly website built around your business, not a generic template, designed to look sharp, load fast, and show off your work.",
+              description: "A custom, mobile friendly website built around your business, not a generic template, designed to look sharp, load fast, and show off your work.",
+              details: "From domain setup and SSL security to hosting, updates, backups, and repairs, we take care of the technical side so you never have to. We walk through changes with you before launch, nothing goes live until you approve it, and your name, logo, photos, and domain always stay yours.",
+              cta: {
+                text: "Book a Free Preview Call",
+                href: "#contact-dark-form-card",
+                onClick: () => openBooking("website-preview")
+              },
               tags: [
                 "Custom Design",
                 "Mobile Ready",
