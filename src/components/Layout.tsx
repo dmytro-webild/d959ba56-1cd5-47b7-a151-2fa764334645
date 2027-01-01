@@ -22,10 +22,6 @@ export default function Layout() {
               href: "#gallery-tilt-cards"
             },
             {
-              name: "Clients",
-              href: "#customers"
-            },
-            {
               name: "FAQ",
               href: "#faq-tray-accordion-1"
             }
@@ -59,10 +55,6 @@ export default function Layout() {
                 {
                   text: "About Us",
                   href: "#about"
-                },
-                {
-                  text: "Client Success",
-                  href: "#customers"
                 }
               ]
             },

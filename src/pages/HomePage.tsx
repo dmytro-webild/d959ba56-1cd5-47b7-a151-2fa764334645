@@ -2,7 +2,6 @@ import HeroBoardFrame from "@/components/sections/hero/HeroBoardFrame";
 import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
 import GalleryTiltCards from "@/components/sections/gallery/GalleryTiltCards";
-import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -24,7 +23,7 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Development Agency"
           title="Architecting Digital Experiences"
-          description="We build premium, performant websites for forward-thinking brands."
+          description="We build premium, performant websites for forward thinking brands."
           primaryButton={{
             text: "Start a project",
             href: "#contact-dark-form-card"
@@ -36,7 +35,7 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">
         <AboutStatementIconRow
           className="bg-transparent"
-          title="At soes, we fuse cutting-edge technology with high-end design aesthetics to create digital solutions that perform at scale."
+          title="At soes, we fuse cutting edge technology with high end design aesthetics to create digital solutions that perform at scale."
           items={[
             {
               icon: "Code2",
@@ -45,7 +44,7 @@ export default function HomePage() {
             },
             {
               icon: "Layers",
-              title: "High-End Design",
+              title: "High End Design",
               description: "Fusing sophisticated design aesthetics with scalable architecture tailored to your goals."
             },
             {
@@ -62,15 +61,15 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Capabilities"
           title="What We Deliver"
-          description="Premium development services designed for high-impact brands."
+          description="Premium development services designed for high impact brands."
           backgroundImageSrc="https://img.b2bpic.net/free-photo/corridor-server-room-data-center_181624-61663.jpg"
           items={[
             {
               tag: "Architecture",
               title: "Web Application Architecture",
-              description: "Scalable full-stack systems engineered for performance.",
+              description: "Scalable full stack systems engineered for performance.",
               tags: [
-                "Full-stack",
+                "Full stack",
                 "Cloud"
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/modern-data-center-corridor-with-server-racks-bright-lights_84443-87069.jpg",
@@ -86,7 +85,7 @@ export default function HomePage() {
               ]
             },
             {
-              tag: "E-Commerce",
+              tag: "E Commerce",
               title: "Headless Commerce",
               description: "Fast storefronts engineered for global scale.",
               tags: [
@@ -138,7 +137,7 @@ export default function HomePage() {
             {
               title: "Frontend Engineering",
               tag: "Engineering",
-              description: "High-performance React and Next.js interfaces built for speed and responsiveness.",
+              description: "High performance React and Next.js interfaces built for speed and responsiveness.",
               href: "#contact-dark-form-card",
               imageSrc: "https://img.b2bpic.net/free-photo/solar-panels-male-worker-analyzing-performance-data-laptop-optimizing-efficiency_482257-135442.jpg",
               imageAlt: "Solar panels male worker analyzing performance data on laptop and optimizing efficiency"
@@ -146,7 +145,7 @@ export default function HomePage() {
             {
               title: "API Strategy",
               tag: "Architecture",
-              description: "Robust backend infrastructure design and scalable third-party integrations.",
+              description: "Robust backend infrastructure design and scalable third party integrations.",
               href: "#contact-dark-form-card",
               imageSrc: "https://img.b2bpic.net/free-photo/modern-server-facility-operating-advanced-ai-tasks-3d-rendering_482257-124597.jpg",
               imageAlt: "Modern server facility operating advanced AI tasks 3D rendering"
@@ -154,7 +153,7 @@ export default function HomePage() {
             {
               title: "UI/UX Fidelity",
               tag: "Design",
-              description: "Pixel-perfect implementation of complex digital product design systems.",
+              description: "Pixel perfect implementation of complex digital product design systems.",
               href: "#contact-dark-form-card",
               imageSrc: "https://img.b2bpic.net/free-photo/man-switching-bulbs-using-voice-command-tablet_482257-8730.jpg",
               imageAlt: "Man switching on bulbs using voice command on tablet"
@@ -187,69 +186,6 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="customers" data-webild-section="TestimonialSpotlightCarousel" data-webild-section-id="TestimonialSpotlightCarousel-1" data-section="customers">
-        <TestimonialSpotlightCarousel
-          tag="Reviews"
-          title="Client Success"
-          items={[
-            {
-              company: "Nexus Corp",
-              quote: "soes rebuilt our flagship enterprise platform with exceptional craftsmanship. Page load times dropped drastically and our digital team velocity doubled.",
-              name: "Abigail Shaw",
-              role: "VP Product",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-businesswoman-calling_23-2147707170.jpg",
-              imageAlt: "Modern businesswoman calling",
-              stats: [
-                {
-                  label: "Conversion Lift",
-                  value: "200%"
-                },
-                {
-                  label: "Avg Page Speed",
-                  value: "1.2s"
-                }
-              ]
-            },
-            {
-              company: "Apex Design",
-              quote: "The technical execution and editorial refinement soes brought to our web presence set a brand new benchmark across our industry.",
-              name: "Callum Okafor",
-              role: "CEO",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-portrait-posing-loft-modern-space_158595-5366.jpg",
-              imageAlt: "Man portrait posing in a loft modern space",
-              stats: [
-                {
-                  label: "Uptime Reliability",
-                  value: "99.9%"
-                },
-                {
-                  label: "Avg Page Speed",
-                  value: "1.2s"
-                }
-              ]
-            },
-            {
-              company: "Stellar Media",
-              quote: "Working with soes was effortless. They transformed our complex web architecture into a clean, high-performance web experience.",
-              name: "Priya Bennett",
-              role: "CMO",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-businesswoman-her-employees-background_1262-20305.jpg",
-              imageAlt: "Portrait of happy businesswoman and her employees in background",
-              stats: [
-                {
-                  label: "Conversion Lift",
-                  value: "200%"
-                },
-                {
-                  label: "Uptime Reliability",
-                  value: "99.9%"
-                }
-              ]
-            }
-          ]}
-        />
-      </div>
-
       <div id="faq-tray-accordion-1" data-webild-section="FaqTrayAccordion" data-webild-section-id="FaqTrayAccordion-1" data-section="faq-tray-accordion-1">
         <FaqTrayAccordion
           tag="Common Queries"
@@ -258,19 +194,19 @@ export default function HomePage() {
           items={[
             {
               title: "What is the timeline for a custom build?",
-              description: "Typical projects range between 4-12 weeks depending on scale and complexity."
+              description: "Typical projects range between 4 to 12 weeks depending on scale and complexity."
             },
             {
               title: "Do you offer maintenance?",
-              description: "Yes, we provide ongoing performance monitoring and updates post-launch."
+              description: "Yes, we provide ongoing performance monitoring and updates post launch."
             },
             {
               title: "What technologies do you use?",
-              description: "We specialize in React, Next.js, Node.js, and cloud-native solutions."
+              description: "We specialize in React, Next.js, Node.js, and cloud native solutions."
             },
             {
               title: "How do you optimize site performance?",
-              description: "We engineer lean codebases and server-side rendering, delivering an average page speed of 1.2s and 99.9% uptime reliability."
+              description: "We engineer lean codebases and server side rendering, optimizing asset delivery, caching, and hosting architecture for fast, reliable performance."
             },
             {
               title: "How do we start a project with soes?",
@@ -280,7 +216,7 @@ export default function HomePage() {
           help={{
             label: "Direct Support",
             title: "Have a custom project in mind?",
-            description: "Reach out to Priya Bennett and our team for tailored web solutions.",
+            description: "Reach out to our team for tailored web solutions.",
             cta: {
               text: "Send inquiry",
               href: "#contact-dark-form-card"
