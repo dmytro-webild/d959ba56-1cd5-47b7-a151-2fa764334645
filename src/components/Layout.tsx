@@ -18,11 +18,11 @@ function LayoutShell() {
               href: "#about"
             },
             {
-              name: "Services",
+              name: "Web Design",
               href: "#services"
             },
             {
-              name: "Solutions",
+              name: "How It Works",
               href: "#gallery-tilt-cards"
             },
             {
@@ -50,11 +50,11 @@ function LayoutShell() {
               title: "Navigation",
               links: [
                 {
-                  text: "Services",
+                  text: "Web Design",
                   href: "#services"
                 },
                 {
-                  text: "Solutions",
+                  text: "How It Works",
                   href: "#gallery-tilt-cards"
                 },
                 {
