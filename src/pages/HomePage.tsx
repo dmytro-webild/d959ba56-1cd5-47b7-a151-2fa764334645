@@ -4,7 +4,6 @@ import GalleryTiltCards from "@/components/sections/gallery/GalleryTiltCards";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactBookingSection from "@/components/booking/ContactBookingSection";
 import { useBookingModal } from "@/components/booking/bookingContext";
-import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import LoaderChipFill from "@/components/loaders/LoaderChipFill";
 
 export default function HomePage() {
@@ -12,17 +11,12 @@ export default function HomePage() {
 
   return (
     <>
-      <ScrollToneBackdrop
-
-      />
-
       <LoaderChipFill
         label="soesbe design"
       />
 
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
-          className="bg-transparent"
           tag="Custom Web Design"
           title="Architecting Digital Experiences"
           description="We build premium, performant websites for businesses of every size"
@@ -35,9 +29,8 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services" data-tone="deep" data-gallery>
+      <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services" data-button="lime" data-gallery>
         <FeaturesBentoWidgets
-          className="bg-transparent"
           title="What You Get"
           description="We build it, launch it and take care of it."
           backgroundImageSrc="https://img.b2bpic.net/free-photo/corridor-server-room-data-center_181624-61663.jpg"

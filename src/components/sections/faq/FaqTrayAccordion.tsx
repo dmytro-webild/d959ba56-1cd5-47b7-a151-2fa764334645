@@ -40,7 +40,7 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section aria-label={ariaLabel ?? [title, highlight].filter(Boolean).join(" ")} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? [title, highlight].filter(Boolean).join(" ")} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto flex w-[var(--container)] flex-col items-center">
         {tag && (
           <motion.p
