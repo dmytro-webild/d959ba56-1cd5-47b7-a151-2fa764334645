@@ -63,13 +63,11 @@ export default function HomePage() {
       <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services" data-tone="deep" data-gallery>
         <FeaturesBentoWidgets
           className="bg-transparent"
-          tag="Included"
           title="What You Get"
           description="We build it, launch it and take care of it."
           backgroundImageSrc="https://img.b2bpic.net/free-photo/corridor-server-room-data-center_181624-61663.jpg"
           items={[
             {
-              tag: "Web Design",
               title: "Custom Website",
               description: "A custom, mobile friendly website built around your business, not a generic template, designed to look sharp, load fast, and show off your work.",
               details: "From domain setup and SSL security to hosting, updates, backups, and repairs, we take care of the technical side so you never have to. We walk through changes with you before launch, nothing goes live until you approve it, and your name, logo, photos, and domain always stay yours.",
