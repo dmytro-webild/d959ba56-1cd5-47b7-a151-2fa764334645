@@ -24,7 +24,7 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
           className="bg-transparent"
-          tag="Website Development"
+          tag="Custom Web Design"
           title="Architecting Digital Experiences"
           description="We build premium, performant websites for businesses of every size"
           primaryButton={{

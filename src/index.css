@@ -316,19 +316,10 @@
 
   .btn-secondary.btn-nav::after {
     background: var(--card-foreground);
-    opacity: 0;
-    transition:
-      left 0.4s var(--b-ease),
-      opacity 0.25s var(--b-ease),
-      background-color 0.3s var(--b-ease);
   }
 
   .btn-secondary.btn-nav:hover {
     color: var(--card-foreground);
-  }
-
-  .btn-secondary.btn-nav:hover::after {
-    opacity: 1;
   }
 
   [data-tone="deep"] {
