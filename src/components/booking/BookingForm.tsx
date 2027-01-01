@@ -1,5 +1,5 @@
 import { useId, useState, type ChangeEvent } from "react";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { useBookingModal } from "@/components/booking/bookingContext";
@@ -89,9 +89,32 @@ const BookingForm = () => {
       {form.honeypot}
       <input type="hidden" name="_subject" value={subject} />
 
+      <div className="flex flex-col gap-3 rounded-[var(--radius-image)] bg-muted/70 px-4 py-4 ring-1 ring-border">
+        <span className="w-fit rounded-full bg-accent px-3 py-1 text-[length:var(--text-small)] font-medium leading-[1.3] text-accent-foreground">
+          Free Call · Any Niche
+        </span>
+        <p className="text-[length:var(--text-body)] leading-[1.55] text-foreground">
+          This isn&apos;t just for a free website preview—any business in any niche can schedule a free call. At no cost, we&apos;ll show you how we can help bring you more clients and optimize your business, whether that&apos;s a website or anything else.
+        </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
+          <li className="flex items-center gap-1.5">
+            <Check aria-hidden="true" strokeWidth={2} className="size-3.5 shrink-0 text-foreground" />
+            <span>Open to any niche</span>
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Check aria-hidden="true" strokeWidth={2} className="size-3.5 shrink-0 text-foreground" />
+            <span>No-cost walkthrough</span>
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Check aria-hidden="true" strokeWidth={2} className="size-3.5 shrink-0 text-foreground" />
+            <span>Like it? We get started. If not, no pressure.</span>
+          </li>
+        </ul>
+      </div>
+
       <div className="flex min-w-0 flex-col gap-1.5 rounded-[var(--radius-image)] bg-muted/70 px-4 py-3.5 ring-1 ring-border">
         <label htmlFor={`${uid}-service`} className="text-[length:var(--text-small)] font-medium leading-[1.4] text-muted-foreground">
-          What service are you looking for?
+          What would you like to talk about?
         </label>
         <div className="relative">
           <select

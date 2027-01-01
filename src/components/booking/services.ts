@@ -54,12 +54,12 @@ export const DEFAULT_SERVICE_ID: ServiceId = "website-preview";
 export const SERVICES: ServiceConfig[] = [
   {
     id: "website-preview",
-    label: "Website Design Preview (Free)",
-    shortLabel: "Website Design Preview",
-    heading: "See what your website could look like",
+    label: "Free Call / Website Preview (Any Niche)",
+    shortLabel: "Free Call / Preview",
+    heading: "Book a free call for any business",
     description:
-      "Pick a time that works for you. We'll hop on a 10 to 15 minute Google Meet and I'll show you a free preview.",
-    subjectPrefix: "New preview request",
+      "Pick a time for a free 10 to 15 minute Google Meet—no cost, no obligation.",
+    subjectPrefix: "New free call request",
     businessLabel: "Business name",
     businessRequired: true,
     primaryField: {
@@ -74,10 +74,10 @@ export const SERVICES: ServiceConfig[] = [
       placeholder: "https://...",
       optional: true,
     },
-    notesLabel: "Anything you'd like to see?",
-    notesPlaceholder: "Style preferences, pages you need, or features in mind",
+    notesLabel: "Anything you'd like to cover?",
+    notesPlaceholder: "A free website preview, getting more clients, optimizing your business, or any questions",
     emailHint: "I'll email or text you the Google Meet link after you send your info.",
-    consentText: "By sending this, you agree I can call, text or email you about your preview.",
+    consentText: "By sending this, you agree I can call, text or email you about your free call.",
     submitLabel: "Request My Time",
     successNote: "I'll confirm your time and send the Google Meet link soon.",
   },
