@@ -3,8 +3,7 @@ import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
 import { BookingModalProvider } from "@/components/booking/BookingModal";
 import { useBookingModal } from "@/components/booking/bookingContext";
-import SupportChatWidget from "@/components/chat/SupportChatWidget";
-import { CONTACT_EMAIL } from "@/components/chat/agencyKnowledge";
+import { CONTACT_EMAIL } from "@/utils/contact";
 
 function LayoutShell() {
   const { openBooking } = useBookingModal();
@@ -96,7 +95,6 @@ function LayoutShell() {
           topText="Back to top"
         />
       </footer>
-      <SupportChatWidget />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import MakroTitle from "@/components/kit/MakroTitle";
-import { CONTACT_EMAIL } from "@/components/chat/agencyKnowledge";
+import { CONTACT_EMAIL } from "@/utils/contact";
 
 const spring = (delay = 0) => ({ type: "spring" as const, bounce: 0.2, duration: 0.9, delay });
 
