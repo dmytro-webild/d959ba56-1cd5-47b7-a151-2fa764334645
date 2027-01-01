@@ -30,7 +30,7 @@ const ContactBookingSection = ({
   const resolvedDescription = description ?? activeService.description;
 
   return (
-    <section aria-label={ariaLabel ?? resolvedTitle} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section aria-label={ariaLabel ?? resolvedTitle} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[clamp(2rem,6vw,5rem)] gap-y-[clamp(2rem,4vw,3rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div className="@container min-w-0 lg:sticky lg:top-28 lg:self-start">
           <MakroTitle
