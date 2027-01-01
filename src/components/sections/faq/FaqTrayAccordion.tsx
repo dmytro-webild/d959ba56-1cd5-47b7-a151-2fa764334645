@@ -20,7 +20,7 @@ type HelpCard = {
   title: string;
   description?: string;
   cta: { text: string; href: string; onClick?: () => void };
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt?: string;
 };
 
@@ -128,14 +128,16 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
               transition={{ ...SPRING, delay: 0.1 }}
               className="flex min-w-0 flex-col gap-6 self-start rounded-[var(--radius-image)] bg-card text-card-foreground p-[clamp(1.25rem,2.2vw,1.75rem)] lg:sticky lg:top-24 lg:order-1"
             >
-              <Media
-                src={help.imageSrc}
-                alt={help.imageAlt ?? ""}
-                aria-hidden={help.imageAlt ? undefined : true}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] w-full rounded-[calc(var(--radius-image)*0.75)] object-cover lg:aspect-[4/5]"
-              />
+              {help.imageSrc && (
+                <Media
+                  src={help.imageSrc}
+                  alt={help.imageAlt ?? ""}
+                  aria-hidden={help.imageAlt ? undefined : true}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full rounded-[calc(var(--radius-image)*0.75)] object-cover lg:aspect-[4/5]"
+                />
+              )}
               <div className="flex flex-col items-start">
                 {help.label && (
                   <p className="rounded-full bg-background px-3.5 py-1 text-[length:var(--text-label)] leading-[1.5] text-foreground whitespace-nowrap">{help.label}</p>

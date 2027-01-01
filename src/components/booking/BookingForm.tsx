@@ -91,7 +91,6 @@ const BookingForm = () => {
             type="text"
             required
             autoComplete="name"
-            placeholder="Your full name"
             disabled={form.sent}
             className={fieldClass}
           />
@@ -109,7 +108,6 @@ const BookingForm = () => {
             autoComplete="organization"
             value={businessName}
             onChange={(event) => setBusinessName(event.currentTarget.value)}
-            placeholder="Your business name"
             disabled={form.sent}
             className={fieldClass}
           />
@@ -127,7 +125,6 @@ const BookingForm = () => {
             type="tel"
             required
             autoComplete="tel"
-            placeholder="(555) 123-4567"
             disabled={form.sent}
             className={fieldClass}
           />
@@ -143,7 +140,6 @@ const BookingForm = () => {
             type="email"
             required
             autoComplete="email"
-            placeholder="you@example.com"
             aria-describedby={`${uid}-email-hint`}
             disabled={form.sent}
             className={fieldClass}
@@ -163,7 +159,6 @@ const BookingForm = () => {
           name="workType"
           type="text"
           required
-          placeholder="Roofing, plumbing, landscaping, etc."
           disabled={form.sent}
           className={fieldClass}
         />
@@ -180,7 +175,6 @@ const BookingForm = () => {
           id={`${uid}-site`}
           name="currentSite"
           type="text"
-          placeholder="yourbusiness.com or facebook.com/yourpage"
           disabled={form.sent}
           className={fieldClass}
         />
@@ -259,7 +253,6 @@ const BookingForm = () => {
           id={`${uid}-notes`}
           name="notes"
           rows={3}
-          placeholder="Any ideas, pages, or goals for your website."
           disabled={form.sent}
           className={`${fieldClass} resize-none leading-[1.5]`}
         />
