@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { useBookingModal } from "@/components/booking/bookingContext";
 import { SERVICES, getServiceConfig, type ServiceId } from "@/components/booking/services";
-import { CONTACT_EMAIL } from "@/components/chat/agencyKnowledge";
+import { CONTACT_EMAIL } from "@/utils/contact";
 
 type BookingFields = {
   service?: string;
