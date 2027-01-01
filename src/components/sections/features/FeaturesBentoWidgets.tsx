@@ -129,7 +129,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                 items.length === 3
                   ? isFeatured
                     ? "min-h-[24rem] justify-center lg:col-span-2 lg:min-h-[28rem]"
-                    : "min-h-[20rem] lg:min-h-[22rem]"
+                    : cn("min-h-[20rem] lg:min-h-[22rem]", !item.value && rows.length === 0 && pills.length === 0 && "justify-center")
                   : cn("min-h-[22rem] lg:min-h-0", lgSpan[index % 4], xlSpan[index % 6]),
               )}
             >
