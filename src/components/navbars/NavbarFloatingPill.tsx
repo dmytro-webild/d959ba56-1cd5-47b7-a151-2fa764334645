@@ -119,39 +119,7 @@ const NavbarFloatingPill = ({
             )}
           </a>
 
-          <div className="hidden min-w-0 items-center gap-[clamp(1rem,2.6vw,2.5rem)] min-[94.5rem]:flex">
-            {navItems.map((item, i) => (
-              <a
-                key={`${i}-${item.name}`}
-                href={item.href}
-                onClick={(event) => handleLinkClick(event, item.href)}
-                className="whitespace-nowrap text-[length:var(--text-label)] leading-[1.5] opacity-75 transition-opacity duration-300 hover:opacity-100"
-              >
-                {item.name}
-              </a>
-            ))}
-          </div>
-
           <div className="flex shrink-0 items-center gap-[0.5rem]">
-            {secondaryCta && (
-              secondaryCta.onClick ? (
-                <button
-                  type="button"
-                  onClick={secondaryCta.onClick}
-                  className="hidden h-[2.25rem] cursor-pointer items-center justify-center rounded-[0.75rem] bg-background/80 px-4 text-[0.875rem] leading-[1.5] text-foreground transition-colors duration-300 hover:bg-accent hover:text-accent-foreground lg:inline-flex"
-                >
-                  {secondaryCta.text}
-                </button>
-              ) : (
-                <a
-                  href={secondaryCta.href}
-                  onClick={(event) => handleLinkClick(event, secondaryCta.href)}
-                  className="hidden h-[2.25rem] items-center justify-center rounded-[0.75rem] bg-background/80 px-4 text-[0.875rem] leading-[1.5] text-foreground transition-colors duration-300 hover:bg-accent hover:text-accent-foreground lg:inline-flex"
-                >
-                  {secondaryCta.text}
-                </a>
-              )
-            )}
             {cta && (
               cta.onClick ? (
                 <button type="button" onClick={cta.onClick} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
@@ -172,7 +140,7 @@ const NavbarFloatingPill = ({
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
-              className="relative flex size-[44px] items-center justify-center lg:size-[2.25rem] lg:rounded-[0.75rem] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+              className="relative flex size-[44px] items-center justify-center lg:size-[2.25rem] lg:rounded-[0.75rem] lg:bg-card lg:text-card-foreground"
             >
               <div aria-hidden="true" className="relative h-[8px] w-[18px]">
                 <motion.div
@@ -205,7 +173,7 @@ const NavbarFloatingPill = ({
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={reduce ? { duration: 0 } : variantSpring}
-              className="overflow-hidden lg:absolute lg:right-0 lg:top-full lg:mt-[0.5rem] lg:w-[22rem] lg:rounded-[var(--radius-card)] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+              className="overflow-hidden lg:absolute lg:right-0 lg:top-full lg:mt-[0.5rem] lg:w-[22rem] lg:rounded-[var(--radius-card)] lg:bg-card lg:text-card-foreground"
             >
               <div className="flex max-h-[calc(100svh-6rem)] flex-col gap-[1.5rem] overflow-y-auto px-[1rem] pb-[1.25rem] pt-[0.5rem] lg:px-[1.25rem] lg:pt-[1rem]">
                 <div className="flex flex-col">
@@ -229,7 +197,7 @@ const NavbarFloatingPill = ({
                       initial={reduce ? false : { opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ ...spring, delay: 0.05 + navItems.length * 0.05 }}
-                      className="py-[0.4rem] font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.25] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere] lg:hidden"
+                      className="py-[0.4rem] font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.25] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]"
                     >
                       {secondaryCta.text}
                     </motion.a>
