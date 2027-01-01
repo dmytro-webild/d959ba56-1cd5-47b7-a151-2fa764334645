@@ -1,13 +1,17 @@
 import { Outlet } from "react-router-dom";
 import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
+import { BookingModalProvider } from "@/components/booking/BookingModal";
+import { useBookingModal } from "@/components/booking/bookingContext";
 
-export default function Layout() {
+function LayoutShell() {
+  const { openBooking } = useBookingModal();
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="chip" data-card="tray" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarFloatingPill
-          brand="soes"
+          brand="soesbe design"
           navItems={[
             {
               name: "About",
@@ -27,8 +31,9 @@ export default function Layout() {
             }
           ]}
           cta={{
-            text: "Get in Touch",
-            href: "#contact-dark-form-card"
+            text: "Book a Call",
+            href: "#contact-dark-form-card",
+            onClick: openBooking
           }}
           introDelay={1.2}
         />
@@ -38,8 +43,8 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterTrayWordmark
-          brand="soes"
-          wordmark="soes."
+          brand="soesbe design"
+          wordmark="soesbe design."
           columns={[
             {
               title: "Navigation",
@@ -66,7 +71,7 @@ export default function Layout() {
                   href: "#faq-tray-accordion-1"
                 },
                 {
-                  text: "Start Inquiry",
+                  text: "Book a Free Preview",
                   href: "#contact-dark-form-card"
                 },
                 {
@@ -110,10 +115,18 @@ export default function Layout() {
               ]
             }
           ]}
-          copyright="© 2026 soes. All rights reserved."
+          copyright="© 2026 soesbe design. All rights reserved."
           topText="Back to top"
         />
       </footer>
     </div>
+  );
+}
+
+export default function Layout() {
+  return (
+    <BookingModalProvider>
+      <LayoutShell />
+    </BookingModalProvider>
   );
 }

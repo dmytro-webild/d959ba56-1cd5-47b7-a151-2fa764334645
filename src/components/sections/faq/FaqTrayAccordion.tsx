@@ -19,7 +19,7 @@ type HelpCard = {
   label?: string;
   title: string;
   description?: string;
-  cta: { text: string; href: string };
+  cta: { text: string; href: string; onClick?: () => void };
   imageSrc: string;
   imageAlt?: string;
 };
@@ -144,9 +144,15 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
                   {help.title}
                 </h3>
                 {help.description && <p className="mt-3 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{help.description}</p>}
-                <a href={help.cta.href} className="btn-primary mt-6">
-                  {help.cta.text}
-                </a>
+                {help.cta.onClick ? (
+                  <button type="button" onClick={help.cta.onClick} className="btn-primary mt-6">
+                    {help.cta.text}
+                  </button>
+                ) : (
+                  <a href={help.cta.href} className="btn-primary mt-6">
+                    {help.cta.text}
+                  </a>
+                )}
               </div>
             </motion.div>
           )}

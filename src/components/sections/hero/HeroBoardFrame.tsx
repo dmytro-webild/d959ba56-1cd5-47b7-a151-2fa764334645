@@ -8,7 +8,7 @@ import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Button = { text: string; href: string };
+type Button = { text: string; href: string; onClick?: () => void };
 
 type Kpi = { label: string; value: string; delta?: string; trend?: number[] };
 
@@ -126,14 +126,26 @@ const HeroBoardFrame = ({
         {(primaryButton || secondaryButton) && (
           <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.75rem,3.4vw,3rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1.25rem]">
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary btn-lg">
-                {primaryButton.text}
-              </a>
+              primaryButton.onClick ? (
+                <button type="button" onClick={primaryButton.onClick} className="btn-primary btn-lg">
+                  {primaryButton.text}
+                </button>
+              ) : (
+                <a href={primaryButton.href} className="btn-primary btn-lg">
+                  {primaryButton.text}
+                </a>
+              )
             )}
             {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
-                {secondaryButton.text}
-              </a>
+              secondaryButton.onClick ? (
+                <button type="button" onClick={secondaryButton.onClick} className="btn-secondary btn-lg bg-card">
+                  {secondaryButton.text}
+                </button>
+              ) : (
+                <a href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
+                  {secondaryButton.text}
+                </a>
+              )
             )}
           </motion.div>
         )}
