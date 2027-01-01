@@ -54,7 +54,7 @@ export const DEFAULT_SERVICE_ID: ServiceId = "website-preview";
 export const SERVICES: ServiceConfig[] = [
   {
     id: "website-preview",
-    label: "Free Call / Website Preview (Any Niche)",
+    label: "Free Call / Website Preview",
     shortLabel: "Free Call / Preview",
     heading: "Book a free call for any business",
     description:
@@ -71,7 +71,7 @@ export const SERVICES: ServiceConfig[] = [
     urlField: {
       name: "currentSite",
       label: "Current website or Facebook page",
-      placeholder: "https://...",
+      placeholder: "",
       optional: true,
     },
     notesLabel: "Anything you'd like to cover?",

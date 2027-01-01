@@ -78,11 +78,6 @@ export default function HomePage() {
                 href: "#contact-dark-form-card",
                 onClick: () => openBooking("website-preview")
               },
-              tags: [
-                "Custom Design",
-                "Mobile Ready",
-                "Built Around You"
-              ],
               imageSrc: "https://img.b2bpic.net/free-photo/modern-data-center-corridor-with-server-racks-bright-lights_84443-87069.jpg",
               imageAlt: "Modern Data Center Corridor with Server Racks and Bright Lights"
             },
