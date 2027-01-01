@@ -125,8 +125,8 @@ export default function HomePage() {
               description: "Tailored content management for teams that need to publish and edit pages easily.",
               href: "#contact-dark-form-card",
               onClick: () => setSelectedService("cms-integration"),
-              imageSrc: "photo://clean website content editor dashboard on laptop in bright office",
-              imageAlt: "Laptop showing a clean website content editor dashboard in a bright office"
+              imageSrc: "https://img.b2bpic.net/free-photo/still-life-graphic-design-office_23-2151345396.jpg",
+              imageAlt: "clean website dashboard on laptop"
             },
             {
               title: "Online Stores & E-Commerce",
