@@ -145,7 +145,7 @@ const BookingForm = () => {
             className={fieldClass}
           />
           <p id={`${uid}-email-hint`} className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">
-            I&apos;ll send the Google Meet link here
+            I&apos;ll email or text you the Google Meet link after you send your info.
           </p>
         </div>
       </div>
