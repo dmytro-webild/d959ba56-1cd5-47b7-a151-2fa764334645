@@ -63,7 +63,16 @@ const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright,
           </motion.a>
 
           {shown.length > 0 && (
-            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2.5rem] sm:grid-cols-4">
+            <nav
+              aria-label="Footer"
+              className={cn(
+                "grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2.5rem]",
+                shown.length === 1 && "sm:grid-cols-1",
+                shown.length === 2 && "sm:grid-cols-2",
+                shown.length === 3 && "sm:grid-cols-3",
+                shown.length >= 4 && "sm:grid-cols-4",
+              )}
+            >
               {shown.map((column, i) => (
                 <motion.div key={`${i}-${column.title}`} {...rise(0.1 + i * 0.08)} className="flex min-w-0 flex-col gap-[1rem]">
                   <h3 className="text-[length:var(--text-label)] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]">{column.title}</h3>

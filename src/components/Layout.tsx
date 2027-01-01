@@ -81,23 +81,6 @@ function LayoutShell() {
               ]
             },
             {
-              title: "Connect",
-              links: [
-                {
-                  text: "LinkedIn",
-                  href: "#"
-                },
-                {
-                  text: "Twitter",
-                  href: "#"
-                },
-                {
-                  text: "GitHub",
-                  href: "#"
-                }
-              ]
-            },
-            {
               title: "Contact & Legal",
               links: [
                 {

@@ -197,24 +197,24 @@ export default function HomePage() {
           highlight="Questions"
           items={[
             {
-              title: "What is the timeline for a custom build?",
-              description: "Typical projects range between 4 to 12 weeks depending on scale and complexity."
+              title: "How much does a website cost?",
+              description: "Most websites are $100 to get started and $200 a month once the site is live. Every project is different, so the price can vary depending on what you need. You'll get your exact price in writing before you decide, and once we agree on it, your monthly price is locked in."
             },
             {
-              title: "Do you offer maintenance?",
-              description: "Yes, we provide ongoing performance monitoring and updates post launch."
+              title: "What do I get for the monthly price?",
+              description: "Hosting, security updates, backups, repairs if something stops working, and regular changes to keep your site current. If you need more, we can build a bigger plan around it."
             },
             {
-              title: "What technologies do you use?",
-              description: "We specialize in React, Next.js, Node.js, and cloud native solutions."
+              title: "What comes with the website?",
+              description: "It depends on your business and what you want it to do. Every website is custom built, works great on phones, and makes it easy for customers to see your work and contact you. Need more pages, online booking or other features? We can add them to your plan."
             },
             {
-              title: "How do you optimize site performance?",
-              description: "We engineer lean codebases and server side rendering, optimizing asset delivery, caching, and hosting architecture for fast, reliable performance."
+              title: "Can I ask for changes before it goes live?",
+              description: "Yes. We'll go over it with you and make changes before launch. Nothing goes live until you approve it. Bigger extras are priced in writing first."
             },
             {
-              title: "How do we start a project with soesbe design?",
-              description: "Submit an inquiry through our contact form. Our team will schedule a strategy call to define scope, goals, and technical requirements."
+              title: "Will a website get me more customers?",
+              description: "No one can honestly guarantee that. What we can promise is quality work: a professional website that shows off what you do, builds trust when people look you up, and makes it easy to contact you."
             }
           ]}
           help={{
@@ -225,9 +225,7 @@ export default function HomePage() {
               text: "Book a Free Preview",
               href: "#contact-dark-form-card",
               onClick: openBooking
-            },
-            imageSrc: "https://img.b2bpic.net/free-photo/portrait-confident-businesswoman-office_23-2148452664.jpg",
-            imageAlt: "Portrait of confident businesswoman at the office"
+            }
           }}
         />
       </div>

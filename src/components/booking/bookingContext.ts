@@ -17,4 +17,4 @@ export const useBookingModal = () => {
 
 export const BOOKING_TITLE = "See what your website could look like";
 export const BOOKING_DESCRIPTION =
-  "Pick a time that works for you. We'll hop on a 10 to 15 minute Google Meet and I'll show you a free preview. No pressure.";
+  "Pick a time that works for you. We'll hop on a 10 to 15 minute Google Meet and I'll show you a free preview.";
